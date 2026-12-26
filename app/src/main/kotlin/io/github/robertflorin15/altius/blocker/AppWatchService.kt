@@ -1,6 +1,7 @@
 package io.github.robertflorin15.altius.blocker
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -37,16 +38,25 @@ class AppWatchService : AccessibilityService() {
     private var connected = false
     private val activityCache = HashMap<String, Boolean>()
 
-    /** Time may have run out while the screen was off. */
-    private val unlocked = object : BroadcastReceiver() {
+    /** Locking ends "Continue"; unlocking checks the app left in front. */
+    private val screen = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            foreground?.let { enforce(it, isActivity = true, StopReason.RULE) }
+            if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                timeCheck?.cancel()
+                altius.gate.onScreenOff()
+            } else if (!getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
+                foreground?.let { enforce(it, isActivity = true, StopReason.RULE) }
+            }
         }
     }
 
     override fun onServiceConnected() {
         neverBlocked = protectedPackages(this)
-        registerReceiver(unlocked, IntentFilter(Intent.ACTION_USER_PRESENT), Context.RECEIVER_NOT_EXPORTED)
+        val screenEvents = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
+            addAction(Intent.ACTION_SCREEN_ON) // phones without a lock screen
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        registerReceiver(screen, screenEvents, Context.RECEIVER_NOT_EXPORTED)
         connected = true
         scope.launch {
             altius.database.rules().observeAll().collect { list ->
@@ -75,7 +85,7 @@ class AppWatchService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
-        if (connected) unregisterReceiver(unlocked)
+        if (connected) unregisterReceiver(screen)
         scope.cancel()
         super.onDestroy()
     }

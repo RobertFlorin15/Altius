@@ -23,7 +23,7 @@ The market is crowded. [Curbox](https://github.com/curbox-app/curbox-android) al
 |---|---|---|
 | Pause screen | Close / Continue after 5 s | Yes |
 | Full block | No "Continue" | Yes, **Block** mode per app |
-| "How long do you need?" | 1–90 min | Yes, then the pause comes back |
+| "How long do you need?" | 1–90 min | Yes: 1, 3, 5, 10, 15 or 30 min; asked again after leaving |
 | Daily limits | Blocks after the limit | Yes |
 | Statistics | Time, focus, intentions | Yes |
 | Shortcuts | Kindle, Duolingo instead of Instagram | Yes (cheap to build) |
@@ -128,7 +128,7 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 
 - Rule: the strictest one wins. Limit reached, focus or schedule → Block.
 - One open = one `Attempt`, ending in Close, Continue, or leaving for another app (counts as closed). Second screens, links and notifications from the same app do not start a new one.
-- "Continue" asks "How long?" (1 to 90 min). Within that time, leaving and coming back does not pause again; when it is up, the pause returns, also while the app is open.
+- "Continue" asks "How long?" (1, 3, 5, 10, 15 or 30 min). Leaving the app or locking the phone ends it, so every new visit is paused. When the time is up, the pause returns, also while the app is open.
 - Daily limit per app, counted from Android's usage log. At the limit the app is blocked until midnight, even mid-session, even in Allow mode. Usage access is asked when the first limit is set.
 - Never paused or blocked: home screen, phone, Settings, Altius.
 - Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, dailyLimitMin)`, `Attempt(id, package, at, mode, outcome, chosenMin)`. Later: `delaySec`, `DailyUsage(date, package, minutes)` (phase 3).

@@ -27,7 +27,7 @@
 
 - **One mode per app:** **Allow**, **Pause** or **Block**. Whole apps, never parts of them.
 - **Pause screen:** today's opens, a big **Close** button, and a **Continue** that unlocks after 5 seconds.
-- **"How long?":** pick 1 to 90 minutes. Switching apps within that time does not pause you again. When it is up, the pause comes back, even while the app is open.
+- **"How long?":** pick 1, 3, 5, 10, 15 or 30 minutes. Leave the app or lock the phone and it ends: every new visit is paused. When the time is up, the pause comes back, even while the app is open.
 - **Daily limits:** counted from Android's own usage log. At the limit the app is blocked until midnight, mid-session and even in Allow mode.
 - **Hard to slip around:** second screens, links and notifications are covered too. Screen-off time does not count toward a daily limit.
 - **Always a way out:** the home screen, phone, Settings and Altius itself are never paused or blocked.
@@ -102,7 +102,7 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 ./gradlew testDebugUnitTest lintDebug
 ```
 
-25 unit tests cover the gate, daily limits, usage counting and the dithered ring.
+29 unit tests cover the gate, daily limits, usage counting and the dithered ring.
 
 ## Roadmap
 

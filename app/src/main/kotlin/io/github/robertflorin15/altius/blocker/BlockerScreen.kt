@@ -52,7 +52,7 @@ import kotlinx.coroutines.delay
 private const val PAUSE_SECONDS = 5
 
 /** Choices on "How long do you need?", in minutes. */
-private val TIME_CHOICES = listOf(1, 3, 5, 10, 15, 20, 30, 45, 60, 90)
+private val TIME_CHOICES = listOf(1, 3, 5, 10, 15, 30)
 
 /**
  * Close is the big button, and Continue waits a few seconds: in the one sec study
@@ -158,7 +158,7 @@ private fun HowLong(onPick: (Int) -> Unit, onClose: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(stringResource(R.string.how_long_title), style = AltiusType.Title)
         Spacer(Modifier.height(16.dp))
-        TIME_CHOICES.chunked(5).forEach { row ->
+        TIME_CHOICES.chunked(3).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { minutes ->
                     Chip(durationLabel(minutes), onClick = { onPick(minutes) }, Modifier.weight(1f))

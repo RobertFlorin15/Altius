@@ -32,14 +32,50 @@ class BlockGateTest {
     }
 
     @Test
-    fun `continue lasts the chosen time, even after switching apps`() {
+    fun `continue lasts while the user stays in the app`() {
         open("insta", AppMode.PAUSE)
         gate.allow("insta", minutes = 5, now = clock)
         assertNull(open("insta", AppMode.PAUSE))
-        open("launcher")
         assertNull(open("insta", AppMode.PAUSE))
         assertEquals(listOf("insta" to Outcome.CONTINUED), outcomes())
         assertEquals(5, ended.single().chosenMin)
+    }
+
+    @Test
+    fun `leaving the app ends continue`() {
+        open("insta", AppMode.PAUSE)
+        gate.allow("insta", minutes = 30, now = clock)
+        open("launcher")
+        assertEquals(0L, gate.millisLeft("insta", clock))
+        assertEquals(AppMode.PAUSE, open("insta", AppMode.PAUSE))
+    }
+
+    @Test
+    fun `a popup trailing the app after leaving does not stop it`() {
+        open("insta", AppMode.PAUSE)
+        gate.allow("insta", minutes = 5, now = clock)
+        open("launcher")
+        assertNull(open("insta", AppMode.PAUSE, isActivity = false))
+        assertEquals(AppMode.PAUSE, open("insta", AppMode.PAUSE))
+    }
+
+    @Test
+    fun `keyboards, overlays and system screens keep continue`() {
+        open("insta", AppMode.PAUSE)
+        gate.allow("insta", minutes = 5, now = clock)
+        open("keyboard", isActivity = false)
+        open("chat.bubble", isActivity = false)
+        open("com.android.systemui", isActivity = false)
+        open("com.google.android.permissioncontroller")
+        assertNull(open("insta", AppMode.PAUSE))
+    }
+
+    @Test
+    fun `locking the phone ends continue`() {
+        open("insta", AppMode.PAUSE)
+        gate.allow("insta", minutes = 30, now = clock)
+        gate.onScreenOff()
+        assertEquals(AppMode.PAUSE, open("insta", AppMode.PAUSE))
     }
 
     @Test
