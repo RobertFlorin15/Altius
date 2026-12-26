@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Altius · mockup v0</title>
+<title>Altius · main screens</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { width: 1200px; height: 840px; background: #1a1a1a; color: #f4f4f2;
@@ -25,27 +25,27 @@
 <figure>
   <div class="phone">
     <div class="status"><span>22:16</span><span>▮▮▮ 41%</span></div>
-    <div style="text-align:center; margin-top:40px" class="label">Instagram · pauză</div>
+    <div style="text-align:center; margin-top:40px" class="label">Instagram · paused</div>
     <div style="position:relative; width:312px; height:312px; margin-top:28px">
       <canvas id="swirl" width="312" height="312"></canvas>
       <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center">
         <div style="font-size:54px; font-weight:600; letter-spacing:-.03em">23<span style="font-size:22px" class="muted"> min</span></div>
-        <div class="muted" style="font-size:13px">azi</div>
+        <div class="muted" style="font-size:13px">today</div>
       </div>
     </div>
-    <div style="text-align:center; margin-top:18px; font-size:19px">A 7-a deschidere azi</div>
+    <div style="text-align:center; margin-top:18px; font-size:19px">7th open today</div>
     <div style="display:flex; gap:8px; justify-content:center; margin-top:22px">
-      <span class="chip">Kindle</span><span class="chip">Duolingo</span><span class="chip">Sală</span>
+      <span class="chip">Kindle</span><span class="chip">Duolingo</span><span class="chip">Gym</span>
     </div>
     <div class="bottom">
-      <div class="btn" style="background:#f4f4f2; color:#000">Închide</div>
+      <div class="btn" style="background:#f4f4f2; color:#000">Close</div>
       <div class="btn" style="margin-top:10px; position:relative; color:#8a8a86; font-weight:500">
         <div style="position:absolute; left:0; top:0; bottom:0; width:40%; background:#161616; border-radius:18px"></div>
-        <span style="position:relative">Continuă în 3s</span>
+        <span style="position:relative">Continue in 3s</span>
       </div>
     </div>
   </div>
-  <figcaption>1 · Ecranul de pauză</figcaption>
+  <figcaption>1 · Pause screen</figcaption>
 </figure>
 
 <!-- 2. Home: today, 14-day dot columns, 12-week heatmap -->
@@ -56,41 +56,41 @@
       <svg class="icon" style="width:30px; height:26px" viewBox="230 220 564 460"><image href="../../logo/v1.webp" width="1024" height="1024"/></svg>
       <span style="letter-spacing:.42em; font-size:14px">ALTIUS</span>
     </div>
-    <div style="margin-top:30px" class="label">Scroll azi</div>
+    <div style="margin-top:30px" class="label">Scroll today</div>
     <div style="font-size:52px; font-weight:600; letter-spacing:-.03em">47<span style="font-size:20px" class="muted"> min</span></div>
-    <div class="muted" style="font-size:13px">−38% față de săptămâna trecută</div>
+    <div class="muted" style="font-size:13px">−38% vs last week</div>
     <canvas id="columns" width="312" height="96" style="margin-top:18px"></canvas>
-    <div style="margin-top:22px; display:flex; justify-content:space-between"><span class="label">12 săptămâni</span><span class="label">sub limită</span></div>
+    <div style="margin-top:22px; display:flex; justify-content:space-between"><span class="label">12 weeks</span><span class="label">under limit</span></div>
     <canvas id="heat" width="312" height="154" style="margin-top:10px"></canvas>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px">
-      <div class="card"><div class="label">Închise</div><div style="font-size:24px; font-weight:600; margin-top:4px">11<span class="muted">/17</span></div></div>
+      <div class="card"><div class="label">Closed</div><div style="font-size:24px; font-weight:600; margin-top:4px">11<span class="muted">/17</span></div></div>
       <div class="card"><div class="label">Focus</div><div style="font-size:24px; font-weight:600; margin-top:4px">1h 30</div></div>
     </div>
     <div class="bottom" style="display:flex; justify-content:space-around; background:#111; border-radius:99px; padding:6px">
-      <span style="background:#f4f4f2; color:#000; border-radius:99px; padding:10px 26px; font-size:14px; font-weight:600">Azi</span>
-      <span class="muted" style="padding:10px 18px; font-size:14px">Reguli</span>
+      <span style="background:#f4f4f2; color:#000; border-radius:99px; padding:10px 26px; font-size:14px; font-weight:600">Today</span>
+      <span class="muted" style="padding:10px 18px; font-size:14px">Rules</span>
       <span class="muted" style="padding:10px 18px; font-size:14px">Focus</span>
     </div>
   </div>
-  <figcaption>2 · Acasă</figcaption>
+  <figcaption>2 · Home</figcaption>
 </figure>
 
 <!-- 3. Weekly recap: pixel "altitude" chart, last week as ghost squares -->
 <figure>
   <div class="phone">
     <div class="status"><span>22:16</span><span>▮▮▮ 41%</span></div>
-    <div style="margin-top:36px" class="label">Recap · săptămâna 52</div>
+    <div style="margin-top:36px" class="label">Recap · week 52</div>
     <div style="font-size:58px; font-weight:600; letter-spacing:-.03em; margin-top:8px">6h 20<span style="font-size:22px" class="muted"> min</span></div>
-    <div class="muted" style="font-size:14px">recuperate din scroll</div>
+    <div class="muted" style="font-size:14px">won back from scrolling</div>
     <canvas id="peak" width="312" height="190" style="margin-top:22px"></canvas>
     <div style="margin-top:22px; font-size:15px">
-      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #1e1e1e"><span class="muted">Închise din prima</span><span>64%</span></div>
-      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #1e1e1e"><span class="muted">Zile sub limită</span><span>5 / 7</span></div>
-      <div style="display:flex; justify-content:space-between; padding:11px 0"><span class="muted">Blocări</span><span>23</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #1e1e1e"><span class="muted">Closed right away</span><span>64%</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #1e1e1e"><span class="muted">Days under limit</span><span>5 / 7</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0"><span class="muted">Blocks</span><span>23</span></div>
     </div>
     <canvas id="dither" width="360" height="110" style="position:absolute; left:0; bottom:0"></canvas>
   </div>
-  <figcaption>3 · Recap săptămânal</figcaption>
+  <figcaption>3 · Weekly recap</figcaption>
 </figure>
 
 <script>

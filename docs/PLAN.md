@@ -1,188 +1,190 @@
-# Altius: plan v1 (26 decembrie 2026)
+# Altius: plan v1 (26 December 2026)
 
-## 1. Ce facem
+## 1. What we are building
 
-- **Partea 1 (acum):** aplicație Android care blochează sau pune pe pauză aplicațiile alese.
-- **Partea 2 (mai târziu):** sală și rutine. Începe doar după ce partea 1 e complet funcțională (vezi poarta din §11).
-- **Principii:** fără cont, fără server, fără permisiunea de internet. Datele stau pe telefon.
+- **Part 1 (now):** an Android app that blocks or pauses the apps you choose.
+- **Part 2 (later):** gym and routines. It starts only after part 1 is fully working (see the gate in §11).
+- **Principles:** no account, no server, no internet permission. Data stays on the phone.
+- **Language:** all files and all app text are in English.
 
-## 2. De ce Altius, dacă există deja altele
+## 2. Why Altius when others exist
 
-Piața e plină. [Curbox](https://github.com/curbox-app/curbox-android) face deja aproape tot, gratis. Altius are sens prin:
+The market is crowded. [Curbox](https://github.com/curbox-app/curbox-android) already does almost everything, for free. Altius makes sense because of:
 
-1. Un singur loc pentru atenție, sală și rutine.
-2. Legătura dintre ele (idee pentru partea 2): antrenamentul sau pașii îți dau minute de scroll.
-3. Design propriu, calm, cu widgeturi.
+1. One place for attention, gym and routines.
+2. A link between them (idea for part 2): workouts or steps earn scroll minutes.
+3. Its own calm design, with widgets.
 
-## 3. Rivali
+## 3. Rivals
 
-### Ascent (capturile tale + [pagina din magazin](https://play.google.com/store/apps/details?id=com.ascent))
+### Ascent (your screenshots + [store page](https://play.google.com/store/apps/details?id=com.ascent))
 
-| Funcție | Ce face | În Altius |
+| Feature | What it does | In Altius |
 |---|---|---|
-| Ecran de pauză | Închide / Continuă după 5 s | Da |
-| Blocare completă | Fără „Continuă” | Da, mod **Blocat** pe aplicație |
-| „De cât timp ai nevoie?” | 1–90 min | Da, apoi pauza revine |
-| Limite zilnice | Blochează după limită | Da |
-| Statistici | Timp, focus, intenții | Da |
-| Comenzi rapide | Kindle, Duolingo în loc de Instagram | Da (cost mic) |
-| Sesiune de concentrare | Blocare totală, cu cronometru | Versiunea 1.1 |
-| Programări | Ex. 9–11 studiu | Versiunea 1.1 |
-| Intenții | „De ce deschizi?” | Poate, opțional |
-| Blocare Reels/Shorts | Blochează doar o parte din aplicație | **Nu.** Blocăm aplicații întregi |
-| Blocare site-uri | Linkuri în browser | Mai târziu |
-| Personalizare culori și mesaje | Teme | Nu (vezi §4) |
-| Semne de carte, reclame | Conținut salvat, PushUp | Nu |
+| Pause screen | Close / Continue after 5 s | Yes |
+| Full block | No "Continue" | Yes, **Block** mode per app |
+| "How long do you need?" | 1–90 min | Yes, then the pause comes back |
+| Daily limits | Blocks after the limit | Yes |
+| Statistics | Time, focus, intentions | Yes |
+| Shortcuts | Kindle, Duolingo instead of Instagram | Yes (cheap to build) |
+| Focus session | Full block with a timer | Version 1.1 |
+| Schedules | E.g. 9–11 study | Version 1.1 |
+| Intentions | "Why are you opening this?" | Maybe, optional |
+| Reels/Shorts blocking | Blocks only part of an app | **No.** We block whole apps |
+| Website blocking | Links in the browser | Later |
+| Custom colors and messages | Themes | No (see §4) |
+| Bookmarks, ads | Saved content, PushUp | No |
 
-Preț Ascent pe iOS: 2,99 $/lună, 9,99 $/an, 17,99 $ pe viață ([App Store](https://apps.apple.com/us/app/ascent-screen-time-control/id6670786673)).
+Ascent price on iOS: $2.99/month, $9.99/year, $17.99 lifetime ([App Store](https://apps.apple.com/us/app/ascent-screen-time-control/id6670786673)).
 
-### Alții
+### Others
 
-| Aplicație | Ce are bun | De luat |
+| App | What it does well | What we take |
 |---|---|---|
-| [one sec](https://one-sec.app/research/) | Pauză cu întârziere, studiată științific | Întârzierea |
-| [ScreenZen](https://pausegadget.com/best-app-blockers/) | Gratis | Simplitatea |
-| [AppBlock](https://pausegadget.com/best-app-blockers/) | Mod strict | Mod strict |
-| [Curbox](https://github.com/curbox-app/curbox-android) (GPL-3.0, Kotlin) | Offline; slăbirea unei reguli așteaptă o zi | Întârzierea la slăbit reguli |
-| [Mindful](https://github.com/akaMrNagar/Mindful) (GPL-2.0, Flutter + Kotlin) | Limite, somn, focus | Referință |
+| [one sec](https://one-sec.app/research/) | A delay before opening, studied scientifically | The delay |
+| [ScreenZen](https://pausegadget.com/best-app-blockers/) | Free | Simplicity |
+| [AppBlock](https://pausegadget.com/best-app-blockers/) | Strict mode | Strict mode |
+| [Curbox](https://github.com/curbox-app/curbox-android) (GPL-3.0, Kotlin) | Offline; loosening a rule takes a day | Delay on loosening rules |
+| [Mindful](https://github.com/akaMrNagar/Mindful) (GPL-2.0, Flutter + Kotlin) | Limits, bedtime, focus | Reference |
 
-**Licență:** nu copiem cod din Curbox sau Mindful, decât dacă Altius devine și el GPL.
+**License:** we copy no code from Curbox or Mindful unless Altius also becomes GPL.
 
-## 4. Ce spune cercetarea
+## 4. What research says
 
-[Studiul one sec (PNAS 2023)](https://www.pnas.org/doi/10.1073/pnas.2213114120): 280 de oameni, 6 săptămâni, deschideri reale cu 57% mai puține. Un experiment separat (N = 500) a testat piesele:
+[The one sec study (PNAS 2023)](https://www.pnas.org/doi/10.1073/pnas.2213114120): 280 people, 6 weeks, 57% fewer actual app opens. A separate experiment (N = 500) tested the parts:
 
-| Piesă | Efect |
+| Part | Effect |
 |---|---|
-| Opțiunea de a renunța | Cel mai mare |
-| Întârzierea | Ajută |
-| Mesajul de reflecție | Fără efect |
+| Option to dismiss | Strongest |
+| Time delay | Helps |
+| Reflection message | No effect |
 
-De aici: butonul **Închide** e mare, **Continuă** e mic și întârziat, iar pe mesaje nu pierdem timp.
+So: the **Close** button is big, **Continue** is small and delayed, and we spend no time on messages.
 
-## 5. Stil și ecrane
+## 5. Style and screens
 
-| Imagine | Ce luăm | Unde |
+| Image | What we take | Where |
 |---|---|---|
-| `1.jpg` (Life Dots) | Puncte = timp | Heatmap, widget |
-| `2.jpg` (Revenue) | Coloane de puncte, Zi/Săpt./Lună | Grafic de scroll |
-| `3.jpg` (Increase) | Munte de pixeli + umbra perioadei trecute | Recap („altitudine”) |
-| `concept1.jpg` (saltul) | Eliberare | Sesiune terminată |
-| `concept2.jpg` (silueta în furtună) | Calm în zgomot | Onboarding |
-| `concept3.jpg` (chip în mișcare) | Scroll-ul te șterge | Limită atinsă |
-| `intro_animation.jpg` (Swirl) | Dither în cerc | Animația de pauză și intro |
-| `another_animation.jpg` (Park) | Dither + text mare | Onboarding |
-| `recaps_animation.jpg` (Weiden Haus) | Puncte tip ziar | Recap săptămânal |
+| `1.jpg` (Life Dots) | Dots = time | Heatmap, widget |
+| `2.jpg` (Revenue) | Dot columns, day/week/month | Scroll chart |
+| `3.jpg` (Increase) | Pixel mountain + shadow of the previous period | Recap ("altitude") |
+| `concept1.jpg` (leap) | Release | Session finished |
+| `concept2.jpg` (figure in a storm) | Calm in noise | Onboarding |
+| `concept3.jpg` (blurred face) | Scrolling erases you | Limit reached |
+| `intro_animation.jpg` (Swirl) | Dithered circle | Pause and intro animation |
+| `another_animation.jpg` (Park) | Dither + large text | Onboarding |
+| `recaps_animation.jpg` (Weiden Haus) | Newsprint dots | Weekly recap |
 
-**Limbajul vizual (confirmat):** negru, alb, gri; puncte, pixeli, dither; fontul Inter; un singur accent (chihlimbar), doar pentru limite și alerte.
+**Visual language (confirmed):** black, white, gray; dots, pixels, dither; Inter font; one accent (amber), only for limits and alerts.
 
-Imaginile din foldere sunt ale altora. Le folosim ca inspirație; animațiile le generăm din cod.
+The images in the folders belong to others. They are inspiration only; we generate the animations in code.
 
-Mockup-uri cu numere de exemplu:
+Mockups with sample numbers:
 
-![Pauză, acasă, recap](../design/mockups/screens.png)
+![Pause, home, recap](../design/mockups/screens.png)
 
-![Reguli, blocat, widgeturi](../design/mockups/widgets.png)
+![Rules, blocked, widgets](../design/mockups/widgets.png)
 
-## 6. Logo și nume
+## 6. Logo and name
 
-- `logo/v1.webp` peste tot, inclusiv ca icon (semnul „A”, fără text). Detaliile fine pot dispărea la mărime mică; e în regulă.
-- Există deja aplicații numite „Altius” (fitness, sănătate). Pentru Play Store ar trebui un nume ca „Altius Focus”. Pentru tine nu contează.
+- `logo/v1.webp` everywhere, including the app icon (the "A" mark, no text). Fine details may disappear at small sizes; that is accepted.
+- Other apps are already called "Altius" (fitness, health). On the Play Store the name should be something like "Altius Focus". It does not matter for personal use.
 
-## 7. Stack (decis): Kotlin + Compose
+## 7. Stack (decided): Kotlin + Compose
 
-| Criteriu | Kotlin + Compose | Flutter |
+| Criterion | Kotlin + Compose | Flutter |
 |---|---|---|
-| Blocare | Nativ | Tot Kotlin, plus o punte |
-| Widgeturi | Jetpack Glance, oficial | Pachet `home_widget` + cod Kotlin |
-| Health Connect (sala) | Biblioteca Google | Pachet `health` |
-| Limbaje | 1 | 2 |
+| Blocking | Native | Still Kotlin, plus a bridge |
+| Widgets | Jetpack Glance, official | `home_widget` package + Kotlin code |
+| Health Connect (gym) | Google library | `health` package |
+| Languages | 1 | 2 |
 
-Planul tău de sală rămâne valabil: Drift → Room, Riverpod → ViewModel + Flow, `fl_chart` → Canvas/Vico, `go_router` → Navigation Compose.
+Your gym plan stays valid: Drift → Room, Riverpod → ViewModel + Flow, `fl_chart` → Canvas/Vico, `go_router` → Navigation Compose.
 
-## 8. Widgeturi
+## 8. Widgets
 
-Da, Kotlin permite. Folosim [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance) (versiunea stabilă [1.2.0](https://developer.android.com/jetpack/androidx/releases/glance)).
+Kotlin supports them. We use [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance) (stable version [1.2.0](https://developer.android.com/jetpack/androidx/releases/glance)).
 
-| Widget | Arată | Faza |
+| Widget | Shows | Phase |
 |---|---|---|
-| Heatmap | Zilele sub limită | 4 |
-| Scroll azi | Minute + ultimele 7 zile | 4 |
-| Închise | Câte deschideri ai oprit azi | 4 |
-| Focus | Buton „30 min” | 5 |
+| Heatmap | Days under the limit | 4 |
+| Scroll today | Minutes + last 7 days | 4 |
+| Closed | Opens you stopped today | 4 |
+| Focus | "30 min" button | 5 |
 
-Limite: un widget [nu e un ecran Compose obișnuit](https://developer.android.com/develop/ui/compose/glance/create-app-widget). Punctele le desenăm ca imagine, fără animații. Widgetul se actualizează când aplicația îi trimite date noi.
+Limits: a widget [is not a regular Compose screen](https://developer.android.com/develop/ui/compose/glance/create-app-widget). We draw the dots as an image, without animations. The widget updates when the app sends it new data.
 
-## 9. Arhitectură (partea 1)
+## 9. Architecture (part 1)
 
-| Piesă | Rol |
+| Piece | Role |
 |---|---|
-| Serviciu permanent (`specialUse`) | La ~0,5 s verifică ce aplicație e în față, doar cu ecranul pornit |
-| `UsageStatsManager` | Aplicația din față și timpul pe aplicație (permisiunea „Acces la utilizare”) |
-| Ecran opac pe tot display-ul (Activity) | Pauză sau Blocat; permisiunea „Afișare peste alte aplicații” îl lasă să pornească |
-| Room (SQLite) | Reguli, încercări, sesiuni |
-| Glance | Widgeturi |
+| Foreground service (`specialUse`) | Checks every ~0.5 s which app is in front, only while the screen is on |
+| `UsageStatsManager` | Front app and time per app ("Usage access" permission) |
+| Opaque full-screen Activity | Pause or Block; the "Display over other apps" permission lets it start |
+| Room (SQLite) | Rules, attempts, sessions |
+| Glance | Widgets |
 
-**Fără Accesibilitate.** Google cere [API-uri mai restrânse când se poate](https://support.google.com/googleplay/android-developer/answer/9888170), iar pentru aplicații întregi se poate ([exemplu de implementare](https://dev.to/rexa/how-to-block-apps-on-android-without-an-accessibilityservice-5gog)). Altius nu poate citi ecranul. Prețul: ecranul apare în cel mult ~1 s, nu instant, și există o notificare permanentă.
+**No Accessibility.** Google requires [narrower APIs when possible](https://support.google.com/googleplay/android-developer/answer/9888170), and for whole apps it is possible ([implementation example](https://dev.to/rexa/how-to-block-apps-on-android-without-an-accessibilityservice-5gog)). Altius cannot read the screen. The cost: the screen appears within ~1 s, not instantly, and there is a permanent notification.
 
-- Regulă: câștigă cea mai strictă. Limită atinsă, focus sau programare → Blocat.
-- Date: `AppRule(package, mode: FREE|PAUSE|BLOCK, delaySec, dailyLimitMin)`, `Attempt(id, package, at, outcome, chosenMin)`, `DailyUsage(date, package, minutes)`.
-- Lista de aplicații: `<queries>` pe launcher, fără `QUERY_ALL_PACKAGES`.
-- Pachete: `core/`, `blocker/`, `stats/`, `widgets/`, `settings/`; mai târziu `focus/`, `gym/`, `health/`.
-- `minSdk 33` (Android 13), ca să putem genera dither cu shadere AGSL.
+- Rule: the strictest one wins. Limit reached, focus or schedule → Block.
+- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, delaySec, dailyLimitMin)`, `Attempt(id, package, at, outcome, chosenMin)`, `DailyUsage(date, package, minutes)`.
+- App list: launcher `<queries>`, without `QUERY_ALL_PACKAGES`.
+- Packages: `core/`, `blocker/`, `stats/`, `widgets/`, `settings/`; later `focus/`, `gym/`, `health/`.
+- `minSdk 33` (Android 13), so we can generate dither with AGSL shaders.
 
-## 10. Distribuție
+## 10. Distribution
 
-| Cale | Cost | Pentru cine | Ce trebuie |
+| Route | Cost | For whom | What it takes |
 |---|---|---|---|
-| Instalare prin cablu (ADB) | 0 | Tu | Oprești [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) pe Samsung |
-| APK + [cont de distribuție limitată](https://developer.android.com/developer-verification/guides/limited-distribution) | 0 | Până la 50 de dispozitive | [Verificarea Google devine globală în 2027](https://developer.android.com/blog/posts/android-developer-verification-2027); prietenii permit [setările restricționate](https://support.google.com/android/answer/12623953) |
-| Google Play | 25 $ o dată | Oricine | [12 testeri, 14 zile](https://support.google.com/googleplay/android-developer/answer/14151465) + justificare pentru serviciul permanent |
+| Install over cable (ADB) | 0 | You | Turn off Samsung [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) |
+| APK + [limited distribution account](https://developer.android.com/developer-verification/guides/limited-distribution) | 0 | Up to 50 devices | [Google verification goes global in 2027](https://developer.android.com/blog/posts/android-developer-verification-2027); friends allow [restricted settings](https://support.google.com/android/answer/12623953) |
+| Google Play | $25 once | Anyone | [12 testers, 14 days](https://support.google.com/googleplay/android-developer/answer/14151465) + a justification for the permanent service |
 
-**Decis:** ADB acum. Scriem ecranul de consimțământ de la început, ca Play să rămână posibil.
+**Decided:** ADB for now. We write the consent screen from the start, so Play stays possible.
 
-## 11. Plan pe faze
+## 11. Phases
 
-O fază pe sesiune (sau mai multe sesiuni pentru fazele mari), commit local, tu verifici și dai push. Pragurile sunt propuneri.
+One phase per session (or several sessions for big phases), local commit, you review and push. Thresholds are proposals.
 
-| Faza | Ce iese | Gata când |
+| Phase | Output | Done when |
 |---|---|---|
-| 0 | Schelet, stil, icon `v1` | Aplicația pornește pe telefonul tău |
-| 1 | Liber/Pauză/Blocat pe aplicație; jurnal; ecran de consimțământ | Ecranul apare sub 1 s; 3 zile fără crash |
-| 2 | „Cât timp?” și limite zilnice | Pauza revine la expirare; peste limită e Blocat |
-| 3 | Acasă: statistici, puncte, heatmap | Diferență sub 5% față de Digital Wellbeing |
-| 4 | Widgeturi: heatmap, scroll azi, închise | Se actualizează după fiecare oprire |
-| 5 (v1.1) | Focus, programări, întârziere la slăbit reguli | Regulile pornesc singure la ora setată |
-| 6 (v1.1) | Recap și intro animat | Arată ca mockup-ul |
+| 0 | Project skeleton, style, `v1` icon | The app starts on your phone |
+| 1 | Allow/Pause/Block per app; log; consent screen | The screen appears under 1 s; 3 days without a crash |
+| 2 | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
+| 3 | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
+| 4 | Widgets: heatmap, scroll today, closed | They update after every stop |
+| 5 (v1.1) | Focus, schedules, delay on loosening rules | Rules start on their own at the set time |
+| 6 (v1.1) | Recap and animated intro | Looks like the mockup |
 
-Versiunea 1 = fazele 0–4.
+Version 1 = phases 0–4.
 
-**Poarta spre partea 2:** 14 zile de folosit zilnic, serviciul nu moare, baterie sub 2% pe zi.
+**Gate to part 2:** 14 days of daily use, the service never dies, battery under 2% per day.
 
-## 12. Riscuri
+## 12. Risks
 
-| Risc | Răspuns |
+| Risk | Answer |
 |---|---|
-| Samsung oprește serviciul în fundal | Baterie „Nerestricționată”; aplicația te anunță dacă e oprit |
-| Aplicația se vede o clipă înainte de pauză | Dacă deranjează, trecem pe `AccessibilityService` |
-| Video sau sunet continuă în spate | Ecran opac; testăm TikTok și YouTube în faza 1 |
-| Îți scoți singur permisiunile | Aplicația te avertizează; slăbirea unei reguli așteaptă 24 h (v1.1) |
-| Date despre ce aplicații folosești | Rămân pe telefon; fără permisiunea de internet |
+| Samsung stops the service in the background | Battery "Unrestricted"; the app tells you if it is stopped |
+| The app is visible for a moment before the pause | If it bothers you, we switch to `AccessibilityService` |
+| Video or sound keeps playing behind | Opaque screen; we test TikTok and YouTube in phase 1 |
+| You remove the permissions yourself | The app warns you; loosening a rule waits 24 h (v1.1) |
+| Data about which apps you use | Stays on the phone; no internet permission |
 
-## 13. Note pentru partea 2 (din promptul tău)
+## 13. Notes for part 2 (from your prompt)
 
-- Modelul de date e bun și se mută în Room.
-- `streakFreezeWeeks` merită tabel separat.
-- Samsung Health și Lifesum rămân sursele; Altius doar citește din Health Connect și scrie antrenamentul.
+- The data model is good and moves to Room.
+- `streakFreezeWeeks` deserves its own table.
+- Samsung Health and Lifesum stay the sources; Altius only reads from Health Connect and writes the workout.
 
-## 14. Decizii
+## 14. Decisions
 
-| Decizie | Stare |
+| Decision | Status |
 |---|---|
-| Stack: Kotlin + Compose | Decis |
-| Distribuție: ADB, personal | Decis |
-| Blocare: aplicații întregi (Liber, Pauză, Blocat) | Decis |
-| Widgeturi în versiunea 1 | Decis |
-| Stil: puncte și pixeli, monocrom | Decis |
-| Logo: `v1` peste tot | Decis |
-| Detectare fără Accesibilitate | Recomandat; spune dacă vrei altfel |
+| Stack: Kotlin + Compose | Decided |
+| Distribution: ADB, personal | Decided |
+| Blocking: whole apps (Allow, Pause, Block) | Decided |
+| Widgets in version 1 | Decided |
+| Style: dots and pixels, monochrome | Decided |
+| Logo: `v1` everywhere | Decided |
+| Files and app in English | Decided |
+| Detection without Accessibility | Recommended; say if you want otherwise |
