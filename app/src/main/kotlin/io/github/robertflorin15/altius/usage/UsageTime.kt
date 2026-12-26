@@ -1,0 +1,48 @@
+package io.github.robertflorin15.altius.usage
+
+/** The parts of a system usage event that time counting needs. */
+data class UsageEvent(val type: Type, val time: Long, val packageName: String, val className: String) {
+    enum class Type { RESUMED, PAUSED, STOPPED, SCREEN_OFF }
+}
+
+/**
+ * Time each app spent in front between [from] and [to], in milliseconds.
+ * [events] are in order. An app is in front while it has a resumed screen and the
+ * screen is on. A first "paused" event means it was already in front at [from].
+ */
+fun foregroundMillis(events: Sequence<UsageEvent>, from: Long, to: Long): Map<String, Long> {
+    val total = HashMap<String, Long>()
+    val frontSince = HashMap<String, Long>()
+    val resumed = HashMap<String, HashSet<String>>()
+    val seen = HashSet<String>()
+
+    fun leave(packageName: String, at: Long) {
+        val since = frontSince.remove(packageName) ?: return
+        total[packageName] = (total[packageName] ?: 0) + (at - since)
+    }
+
+    for (event in events) {
+        val pkg = event.packageName
+        when (event.type) {
+            UsageEvent.Type.RESUMED -> {
+                seen += pkg
+                resumed.getOrPut(pkg) { HashSet() }.add(event.className)
+                if (pkg !in frontSince) frontSince[pkg] = event.time
+            }
+
+            UsageEvent.Type.PAUSED, UsageEvent.Type.STOPPED -> {
+                if (event.type == UsageEvent.Type.PAUSED && seen.add(pkg)) frontSince[pkg] = from
+                val screens = resumed[pkg]
+                screens?.remove(event.className)
+                if (screens.isNullOrEmpty()) leave(pkg, event.time)
+            }
+
+            UsageEvent.Type.SCREEN_OFF -> {
+                frontSince.keys.toList().forEach { leave(it, event.time) }
+                resumed.clear()
+            }
+        }
+    }
+    frontSince.keys.toList().forEach { leave(it, to) }
+    return total
+}

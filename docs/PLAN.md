@@ -120,7 +120,7 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 |---|---|
 | `AccessibilityService` | Tells Altius which app just came to the front, instantly |
 | Opaque full-screen Activity | Pause or Block, started by the service |
-| `UsageStatsManager` | Time per app for statistics ("Usage access" permission, phase 3) |
+| `UsageStatsManager` | Time per app today, for daily limits (statistics in phase 3); needs "Usage access" |
 | Room (SQLite) | Rules, attempts, sessions |
 | Glance | Widgets |
 
@@ -128,10 +128,12 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 
 - Rule: the strictest one wins. Limit reached, focus or schedule → Block.
 - One open = one `Attempt`, ending in Close, Continue, or leaving for another app (counts as closed). Second screens, links and notifications from the same app do not start a new one.
+- "Continue" asks "How long?" (1 to 90 min). Within that time, leaving and coming back does not pause again; when it is up, the pause returns, also while the app is open.
+- Daily limit per app, counted from Android's usage log. At the limit the app is blocked until midnight, even mid-session, even in Allow mode. Usage access is asked when the first limit is set.
 - Never paused or blocked: home screen, phone, Settings, Altius.
-- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK)`, `Attempt(id, package, at, mode, outcome)`. Later: `delaySec`, `dailyLimitMin`, `chosenMin` (phase 2), `DailyUsage(date, package, minutes)` (phase 3).
+- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, dailyLimitMin)`, `Attempt(id, package, at, mode, outcome, chosenMin)`. Later: `delaySec`, `DailyUsage(date, package, minutes)` (phase 3).
 - App list: launcher `<queries>`, without `QUERY_ALL_PACKAGES`.
-- Packages: `core/`, `blocker/`, `stats/`, `widgets/`, `settings/`; later `focus/`, `gym/`, `health/`.
+- Packages: `core/`, `blocker/`, `rules/`, `usage/`, `stats/`, `widgets/`, `settings/`; later `focus/`, `gym/`, `health/`.
 - `minSdk 33` (Android 13), so we can generate dither with AGSL shaders.
 
 ## 10. Distribution
@@ -152,7 +154,7 @@ One phase per session (or several sessions for big phases), one commit per step,
 |---|---|---|
 | 0 (built 26 Dec) | Project skeleton, style, `v1` icon | The app starts on your phone |
 | 1 (built 27 Dec) | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
-| 2 | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
+| 2 (built 27 Dec) | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
 | 3 | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
 | 4 | Widgets: heatmap, scroll today, closed | They update after every stop |
 | 5 (v1.1) | Focus, schedules, delay on loosening rules | Rules start on their own at the set time |

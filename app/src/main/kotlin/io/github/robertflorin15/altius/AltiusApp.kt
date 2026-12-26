@@ -6,7 +6,6 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,10 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,11 +38,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.robertflorin15.altius.blocker.AccessibilityDisclosureScreen
 import io.github.robertflorin15.altius.blocker.rememberAppWatchEnabled
+import io.github.robertflorin15.altius.core.design.AlertBanner
 import io.github.robertflorin15.altius.core.design.AltiusColors
 import io.github.robertflorin15.altius.core.design.AltiusType
 import io.github.robertflorin15.altius.rules.AddAppScreen
 import io.github.robertflorin15.altius.rules.RulesScreen
 import io.github.robertflorin15.altius.stats.TodayScreen
+import io.github.robertflorin15.altius.usage.UsageAccessScreen
+import io.github.robertflorin15.altius.usage.openUsageAccessSettings
 
 private enum class Tab(@StringRes val label: Int) {
     Today(R.string.tab_today),
@@ -53,7 +53,7 @@ private enum class Tab(@StringRes val label: Int) {
 }
 
 /** Full-screen steps on top of the tabs. */
-private enum class Step { AddApp, Consent }
+private enum class Step { AddApp, Consent, UsageAccess }
 
 @Composable
 fun AltiusApp() {
@@ -78,14 +78,30 @@ fun AltiusApp() {
                     },
                     onDecline = { step = null },
                 )
+                Step.UsageAccess -> UsageAccessScreen(
+                    onAgree = {
+                        step = null
+                        context.openUsageAccessSettings()
+                    },
+                    onDecline = { step = null },
+                )
                 null -> {
                     Header()
-                    if (!rememberAppWatchEnabled()) ServiceOffBanner(onTurnOn = { step = Step.Consent })
+                    if (!rememberAppWatchEnabled()) {
+                        AlertBanner(
+                            text = stringResource(R.string.service_off_title),
+                            action = stringResource(R.string.service_off_action),
+                            onAction = { step = Step.Consent },
+                        )
+                    }
                     Spacer(Modifier.height(16.dp))
                     Box(Modifier.weight(1f)) {
                         when (tab) {
                             Tab.Today -> TodayScreen()
-                            Tab.Rules -> RulesScreen(onAddApp = { step = Step.AddApp })
+                            Tab.Rules -> RulesScreen(
+                                onAddApp = { step = Step.AddApp },
+                                onNeedUsageAccess = { step = Step.UsageAccess },
+                            )
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -106,22 +122,6 @@ private fun Header() {
             modifier = Modifier.size(48.dp),
         )
         Text(stringResource(R.string.wordmark), style = AltiusType.Wordmark)
-    }
-}
-
-@Composable
-private fun ServiceOffBanner(onTurnOn: () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp)
-            .border(1.dp, AltiusColors.Alert, shape)
-            .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.service_off_title), Modifier.weight(1f), color = AltiusColors.Alert)
-        TextButton(onClick = onTurnOn) { Text(stringResource(R.string.service_off_action)) }
     }
 }
 

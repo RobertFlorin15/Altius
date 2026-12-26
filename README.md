@@ -26,7 +26,7 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 3. If you installed an APK file and Android says the setting is restricted: Altius app info → ⋮ → **Allow restricted settings**.
 4. On Samsung: Altius app info → Battery → **Unrestricted**, so the system keeps the service running.
 
-Then add apps in **Rules** and pick **Pause** or **Block**.
+Then add apps in **Rules** and pick **Pause** or **Block**. Tap an app's row to set a daily limit; Altius then asks for **Usage access**.
 
 ## Checks
 
@@ -40,6 +40,7 @@ Then add apps in **Rules** and pick **Pause** or **Block**.
 |---|---|
 | `blocker/` | Accessibility service, pause and block screen, consent screen |
 | `blocker/BlockGate.kt` | When to stop an app and how each open ended (unit tested) |
+| `usage/` | Time per app today, from Android's usage log (unit tested) |
 | `rules/`, `stats/` | Rules and Today screens |
 | `core/data`, `core/design` | Room database, colors, type, dither art |
 
@@ -47,7 +48,7 @@ Also: `tools/make_launcher_icon.py` rebuilds the icon from `logo/v1.webp`; `desi
 
 ## Privacy
 
-The Accessibility service only learns which app opens; it cannot read the screen. No internet permission. Cloud backup is off. Data stays on the phone.
+The Accessibility service only learns which app opens; it cannot read the screen. Usage access, if you turn it on, gives time per app for daily limits. No internet permission. Cloud backup is off. Data stays on the phone.
 
 ## Third-party
 

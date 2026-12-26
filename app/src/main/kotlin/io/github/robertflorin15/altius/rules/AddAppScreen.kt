@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.robertflorin15.altius.R
-import io.github.robertflorin15.altius.core.data.AppMode
 import io.github.robertflorin15.altius.core.design.AltiusColors
 import io.github.robertflorin15.altius.core.design.AltiusType
 
@@ -73,7 +72,7 @@ fun AddAppScreen(onDone: () -> Unit) {
                         .fillMaxWidth()
                         // A new rule starts as Pause; the user can switch to Block.
                         .clickable {
-                            viewModel.setMode(app.packageName, AppMode.PAUSE)
+                            viewModel.add(app.packageName)
                             onDone()
                         }
                         .padding(vertical = 10.dp),

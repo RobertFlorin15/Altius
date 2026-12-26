@@ -7,11 +7,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
+private const val MINUTE = 60_000L
+
 class BlockGateTest {
     private val ended = mutableListOf<Attempt>()
     private var clock = 0L
     private val gate = BlockGate(
-        ignoredPackages = SYSTEM_SURFACES + "altius",
+        ignoredPackages = SYSTEM_SURFACES,
         wallClock = { clock },
         onAttemptEnded = { ended += it },
     )
@@ -30,34 +32,39 @@ class BlockGateTest {
     }
 
     @Test
-    fun `continue lasts until another app comes forward`() {
+    fun `continue lasts the chosen time, even after switching apps`() {
         open("insta", AppMode.PAUSE)
-        gate.allow("insta")
+        gate.allow("insta", minutes = 5, now = clock)
         assertNull(open("insta", AppMode.PAUSE))
-        assertNull(open("insta", AppMode.PAUSE))
-
         open("launcher")
-        assertEquals(AppMode.PAUSE, open("insta", AppMode.PAUSE))
+        assertNull(open("insta", AppMode.PAUSE))
         assertEquals(listOf("insta" to Outcome.CONTINUED), outcomes())
+        assertEquals(5, ended.single().chosenMin)
     }
 
     @Test
-    fun `keyboards, overlays and system screens do not count as leaving`() {
+    fun `the pause comes back when the time is up`() {
         open("insta", AppMode.PAUSE)
-        gate.allow("insta")
+        val start = clock
+        gate.allow("insta", minutes = 1, now = start)
+        assertNull(gate.onWindow("insta", true, AppMode.PAUSE, start + MINUTE - 1))
+        assertEquals(AppMode.PAUSE, gate.onWindow("insta", true, AppMode.PAUSE, start + MINUTE))
+    }
 
+    @Test
+    fun `time left is counted down per app`() {
+        gate.allow("insta", minutes = 2, now = 1_000)
+        assertEquals(2 * MINUTE, gate.millisLeft("insta", 1_000))
+        assertEquals(MINUTE, gate.millisLeft("insta", 1_000 + MINUTE))
+        assertEquals(0L, gate.millisLeft("insta", 1_000 + 3 * MINUTE))
+        assertEquals(0L, gate.millisLeft("tiktok", 1_000))
+    }
+
+    @Test
+    fun `keyboards, overlays and system screens do not end an open attempt`() {
+        open("insta", AppMode.PAUSE)
         open("keyboard", isActivity = false)
         open("chat.bubble", isActivity = false)
-        open("com.android.systemui", isActivity = false)
-        open("com.google.android.permissioncontroller")
-        open("altius")
-
-        assertNull(open("insta", AppMode.PAUSE))
-    }
-
-    @Test
-    fun `system screens do not end an open attempt`() {
-        open("insta", AppMode.PAUSE)
         open("com.android.systemui", isActivity = false)
         open("com.google.android.permissioncontroller")
         assertEquals(emptyList<Attempt>(), ended)
@@ -66,7 +73,7 @@ class BlockGateTest {
     @Test
     fun `block ignores an earlier continue`() {
         open("insta", AppMode.PAUSE)
-        gate.allow("insta")
+        gate.allow("insta", minutes = 30, now = clock)
         assertEquals(AppMode.BLOCK, open("insta", AppMode.BLOCK))
     }
 
@@ -102,6 +109,7 @@ class BlockGateTest {
         open("notes")
         assertEquals(listOf("insta" to Outcome.CLOSED), outcomes())
         assertEquals(started, ended.single().at)
+        assertNull(ended.single().chosenMin)
     }
 
     @Test
@@ -116,7 +124,7 @@ class BlockGateTest {
     fun `a choice on an old screen is not counted twice`() {
         open("insta", AppMode.PAUSE)
         open("phone")
-        gate.allow("insta")
+        gate.allow("insta", minutes = 5, now = clock)
         assertEquals(listOf("insta" to Outcome.CLOSED), outcomes())
     }
 

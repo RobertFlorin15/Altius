@@ -1,5 +1,6 @@
 package io.github.robertflorin15.altius.core.data
 
+import androidx.room3.AutoMigration
 import androidx.room3.Dao
 import androidx.room3.Database
 import androidx.room3.Insert
@@ -34,7 +35,12 @@ interface AttemptDao {
     suspend fun countFor(packageName: String, since: Long): Int
 }
 
-@Database(entities = [AppRule::class, Attempt::class], version = 1)
+@Database(
+    entities = [AppRule::class, Attempt::class],
+    version = 2,
+    // 2 adds AppRule.dailyLimitMin and Attempt.chosenMin.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class AltiusDatabase : RoomDatabase() {
     abstract fun rules(): RuleDao
     abstract fun attempts(): AttemptDao

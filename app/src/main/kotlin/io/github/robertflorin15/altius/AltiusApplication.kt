@@ -10,6 +10,7 @@ import io.github.robertflorin15.altius.core.data.AltiusDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 /** Holds what the service and the screens share. */
@@ -24,9 +25,12 @@ class AltiusApplication : Application() {
     /** Outlives screens, so an attempt is saved even while its screen closes. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /** Package names the user just continued to. */
+    val continued = MutableSharedFlow<String>(extraBufferCapacity = 1)
+
     val gate: BlockGate by lazy {
         BlockGate(
-            ignoredPackages = SYSTEM_SURFACES + packageName,
+            ignoredPackages = SYSTEM_SURFACES,
             wallClock = System::currentTimeMillis,
             onAttemptEnded = { attempt -> scope.launch { database.attempts().insert(attempt) } },
         )

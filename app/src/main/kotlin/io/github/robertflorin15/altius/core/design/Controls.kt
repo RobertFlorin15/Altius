@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,26 @@ import io.github.robertflorin15.altius.R
 import io.github.robertflorin15.altius.core.data.AppMode
 
 private val ButtonShape = RoundedCornerShape(18.dp)
+
+/** A small choice in a row or grid, such as a number of minutes. */
+@Composable
+fun Chip(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false) {
+    Box(
+        modifier
+            .height(52.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (selected) AltiusColors.Ink else AltiusColors.SurfaceSelected)
+            .selectable(selected = selected, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            color = if (selected) AltiusColors.Background else AltiusColors.Ink,
+            fontSize = 13.sp,
+            maxLines = 1,
+        )
+    }
+}
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -88,6 +109,23 @@ private fun AppMode.label(): Int = when (this) {
     AppMode.ALLOW -> R.string.mode_allow
     AppMode.PAUSE -> R.string.mode_pause
     AppMode.BLOCK -> R.string.mode_block
+}
+
+/** A missing permission the user can fix. Amber, as for limits. */
+@Composable
+fun AlertBanner(text: String, action: String, onAction: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .border(1.dp, AltiusColors.Alert, shape)
+            .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, Modifier.weight(1f), color = AltiusColors.Alert)
+        TextButton(onClick = onAction) { Text(action) }
+    }
 }
 
 /** Allow / Pause / Block, one choice per app. Block is the loudest. */

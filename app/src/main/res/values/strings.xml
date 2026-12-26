@@ -25,6 +25,31 @@
     <string name="add_app_title">Add app</string>
     <string name="add_app_search">Search apps</string>
 
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d</string>
+
+    <string name="how_long_title">How long do you need?</string>
+    <string name="blocker_time_up_label">%1$s · time’s up</string>
+    <string name="blocker_limit_label">%1$s · limit reached</string>
+    <string name="blocker_limit_title">Daily limit reached</string>
+    <string name="blocker_used_of_limit">%1$d of %2$d min today</string>
+
+    <string name="rules_no_limit">No limit</string>
+    <string name="rules_used_of_limit">%1$d of %2$d min</string>
+    <string name="rules_limit_no_access">%1$d min · not counting</string>
+    <string name="rules_usage_banner">Daily limits need usage access</string>
+    <string name="rules_edit_limit">Set daily limit</string>
+    <string name="limit_sheet_title">Daily limit for %1$s</string>
+    <string name="limit_none">None</string>
+    <string name="limit_sheet_hint">After the limit, the app is blocked until midnight.</string>
+
+    <string name="usage_title">Allow usage access</string>
+    <string name="usage_intro">Daily limits need to know how long you used an app today.</string>
+    <string name="usage_sees">How long each app was on screen, as Android records it.</string>
+    <string name="usage_hint">In Settings, find Altius and turn on usage access. If Android says the setting is restricted, open Altius app info → ⋮ → Allow restricted settings, then try again.</string>
+    <string name="usage_agree">Agree and open settings</string>
+
     <string name="blocker_paused_label">%1$s · paused</string>
     <string name="blocker_blocked_label">%1$s · blocked</string>
     <string name="blocker_blocked_title">%1$s is blocked</string>

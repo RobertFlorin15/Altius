@@ -14,6 +14,8 @@ enum class Outcome { CONTINUED, CLOSED }
 data class AppRule(
     @PrimaryKey val packageName: String,
     val mode: AppMode,
+    /** Minutes of use per day before the app is blocked. Null means no limit. */
+    val dailyLimitMin: Int? = null,
 )
 
 /** One time a ruled app was opened and Altius stepped in. */
@@ -25,4 +27,6 @@ data class Attempt(
     val at: Long,
     val mode: AppMode,
     val outcome: Outcome,
+    /** Minutes picked on "How long?" when the user continued. */
+    val chosenMin: Int? = null,
 )
