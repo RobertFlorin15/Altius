@@ -1,9 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Altius</string>
     <string name="wordmark" translatable="false">ALTIUS</string>
     <string name="tab_today">Today</string>
     <string name="tab_rules">Rules</string>
-    <string name="today_placeholder">Your statistics will show here.</string>
-    <string name="rules_placeholder">Pick apps to pause or block here.</string>
+    <string name="back">Back</string>
+    <string name="loading_apps">Loading apps…</string>
+
+    <string name="mode_allow">Allow</string>
+    <string name="mode_pause">Pause</string>
+    <string name="mode_block">Block</string>
+
+    <plurals name="opens_today">
+        <item quantity="one">open today</item>
+        <item quantity="other">opens today</item>
+    </plurals>
+    <string name="today_closed" tools:ignore="PluralsCandidate">%1$d closed</string>
+    <string name="today_empty">Pick apps in Rules, then open one.</string>
+
+    <string name="rules_label">Rules</string>
+    <string name="rules_title">Pick a mode per app</string>
+    <string name="rules_empty">Add the apps you open out of habit.</string>
+    <string name="rules_add">+ Add app</string>
+    <string name="add_app_title">Add app</string>
+    <string name="add_app_search">Search apps</string>
+
+    <string name="blocker_paused_label">%1$s · paused</string>
+    <string name="blocker_blocked_label">%1$s · blocked</string>
+    <string name="blocker_blocked_title">%1$s is blocked</string>
+    <string name="blocker_blocked_hint">Change this in Altius → Rules</string>
+    <string name="blocker_close">Close</string>
+    <string name="blocker_continue">Continue</string>
+    <string name="blocker_continue_in">Continue in %1$ds</string>
+
+    <string name="service_off_title">Altius can’t pause apps yet</string>
+    <string name="service_off_action">Turn on</string>
+    <string name="disclosure_title">Turn on Altius</string>
+    <string name="disclosure_intro">Altius uses Android’s Accessibility service to pause or block the apps you pick.</string>
+    <string name="disclosure_sees_title">What it sees</string>
+    <string name="disclosure_sees">Which app opens. Never what is on the screen or what you type.</string>
+    <string name="disclosure_keeps_title">What it keeps</string>
+    <string name="disclosure_keeps">Your rules, and when you opened a paused or blocked app.</string>
+    <string name="disclosure_where_title">Where it stays</string>
+    <string name="disclosure_where">On this phone only. Altius has no internet access.</string>
+    <string name="disclosure_hint">In Settings, open Installed apps → Altius and turn it on. If Android says the setting is restricted, open Altius app info → ⋮ → Allow restricted settings, then try again.</string>
+    <string name="disclosure_agree">Agree and open settings</string>
+    <string name="disclosure_decline">Not now</string>
+
+    <string name="service_description">Pauses or blocks the apps you choose in Altius. It only sees which app is open, never what is on the screen. Nothing leaves this phone.</string>
 </resources>

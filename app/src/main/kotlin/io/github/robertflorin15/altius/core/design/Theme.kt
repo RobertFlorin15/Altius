@@ -19,6 +19,7 @@ import io.github.robertflorin15.altius.R
 object AltiusColors {
     val Background = Color(0xFF000000)
     val Surface = Color(0xFF111111)
+    val SurfaceSelected = Color(0xFF2E2E2C)
     val Outline = Color(0xFF2C2C2A)
     val Ink = Color(0xFFF4F4F2)
     val Muted = Color(0xFF8A8A86)
@@ -36,7 +37,17 @@ private val Inter = FontFamily(inter(FontWeight.Normal), inter(FontWeight.SemiBo
 
 object AltiusType {
     val Body = TextStyle(fontFamily = Inter, fontSize = 15.sp)
+    val Label = TextStyle(fontFamily = Inter, fontSize = 12.sp, letterSpacing = 0.14.em)
     val Wordmark = TextStyle(fontFamily = Inter, fontSize = 14.sp, letterSpacing = 0.42.em)
+    val Title = TextStyle(fontFamily = Inter, fontSize = 19.sp)
+    val Heading = TextStyle(fontFamily = Inter, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+    val Display = TextStyle(
+        fontFamily = Inter,
+        fontSize = 54.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = (-0.03).em,
+        fontFeatureSettings = "tnum",
+    )
 }
 
 @Composable

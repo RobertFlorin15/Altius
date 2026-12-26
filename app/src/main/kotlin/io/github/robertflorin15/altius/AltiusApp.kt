@@ -1,22 +1,29 @@
 package io.github.robertflorin15.altius
 
+import android.content.Intent
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,40 +33,66 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.github.robertflorin15.altius.blocker.AccessibilityDisclosureScreen
+import io.github.robertflorin15.altius.blocker.rememberAppWatchEnabled
 import io.github.robertflorin15.altius.core.design.AltiusColors
-import io.github.robertflorin15.altius.core.design.AltiusTheme
 import io.github.robertflorin15.altius.core.design.AltiusType
-import io.github.robertflorin15.altius.core.design.DitherRing
+import io.github.robertflorin15.altius.rules.AddAppScreen
+import io.github.robertflorin15.altius.rules.RulesScreen
+import io.github.robertflorin15.altius.stats.TodayScreen
 
-/** Top-level screens. Their content moves to feature packages when it gets built. */
-private enum class Tab(@StringRes val label: Int, @StringRes val placeholder: Int) {
-    Today(R.string.tab_today, R.string.today_placeholder),
-    Rules(R.string.tab_rules, R.string.rules_placeholder),
+private enum class Tab(@StringRes val label: Int) {
+    Today(R.string.tab_today),
+    Rules(R.string.tab_rules),
 }
+
+/** Full-screen steps on top of the tabs. */
+private enum class Step { AddApp, Consent }
 
 @Composable
 fun AltiusApp() {
     var tab by rememberSaveable { mutableStateOf(Tab.Today) }
+    var step by rememberSaveable { mutableStateOf<Step?>(null) }
+    val context = LocalContext.current
+    BackHandler(enabled = step != null) { step = null }
+
     // Surface paints the background and makes ink the default text color.
     Surface(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .safeDrawingPadding()
                 .padding(horizontal = 24.dp, vertical = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Header()
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Placeholder(tab)
+            when (step) {
+                Step.AddApp -> AddAppScreen(onDone = { step = null })
+                Step.Consent -> AccessibilityDisclosureScreen(
+                    onAgree = {
+                        step = null
+                        context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                    },
+                    onDecline = { step = null },
+                )
+                null -> {
+                    Header()
+                    if (!rememberAppWatchEnabled()) ServiceOffBanner(onTurnOn = { step = Step.Consent })
+                    Spacer(Modifier.height(16.dp))
+                    Box(Modifier.weight(1f)) {
+                        when (tab) {
+                            Tab.Today -> TodayScreen()
+                            Tab.Rules -> RulesScreen(onAddApp = { step = Step.AddApp })
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    // Navigation sits at the bottom, in thumb reach.
+                    BottomTabs(selected = tab, onSelect = { tab = it })
+                }
             }
-            // Navigation sits at the bottom, in thumb reach.
-            BottomTabs(selected = tab, onSelect = { tab = it })
         }
     }
 }
@@ -77,13 +110,18 @@ private fun Header() {
 }
 
 @Composable
-private fun Placeholder(tab: Tab) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+private fun ServiceOffBanner(onTurnOn: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .border(1.dp, AltiusColors.Alert, shape)
+            .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        DitherRing(Modifier.size(260.dp))
-        Text(stringResource(tab.placeholder), color = AltiusColors.Muted)
+        Text(stringResource(R.string.service_off_title), Modifier.weight(1f), color = AltiusColors.Alert)
+        TextButton(onClick = onTurnOn) { Text(stringResource(R.string.service_off_action)) }
     }
 }
 
@@ -116,10 +154,4 @@ private fun BottomTabs(selected: Tab, onSelect: (Tab) -> Unit) {
             }
         }
     }
-}
-
-@Preview
-@Composable
-private fun AltiusAppPreview() {
-    AltiusTheme { AltiusApp() }
 }

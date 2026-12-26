@@ -127,7 +127,9 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 **Accessibility (decided).** The service sets `canRetrieveWindowContent="false"`: it gets the name of the app in front, not what is on the screen. Trade-off: Google asks for [narrower APIs when possible](https://support.google.com/googleplay/android-developer/answer/9888170), so a later Play Store review may reject it.
 
 - Rule: the strictest one wins. Limit reached, focus or schedule → Block.
-- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, delaySec, dailyLimitMin)`, `Attempt(id, package, at, outcome, chosenMin)`, `DailyUsage(date, package, minutes)`.
+- One open = one `Attempt`, ending in Close, Continue, or leaving for another app (counts as closed). Second screens, links and notifications from the same app do not start a new one.
+- Never paused or blocked: home screen, phone, Settings, Altius.
+- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK)`, `Attempt(id, package, at, mode, outcome)`. Later: `delaySec`, `dailyLimitMin`, `chosenMin` (phase 2), `DailyUsage(date, package, minutes)` (phase 3).
 - App list: launcher `<queries>`, without `QUERY_ALL_PACKAGES`.
 - Packages: `core/`, `blocker/`, `stats/`, `widgets/`, `settings/`; later `focus/`, `gym/`, `health/`.
 - `minSdk 33` (Android 13), so we can generate dither with AGSL shaders.
@@ -149,7 +151,7 @@ One phase per session (or several sessions for big phases), one commit per step,
 | Phase | Output | Done when |
 |---|---|---|
 | 0 (built 26 Dec) | Project skeleton, style, `v1` icon | The app starts on your phone |
-| 1 | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
+| 1 (built 27 Dec) | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
 | 2 | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
 | 3 | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
 | 4 | Widgets: heatmap, scroll today, closed | They update after every stop |

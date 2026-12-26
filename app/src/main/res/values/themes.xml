@@ -4,4 +4,11 @@
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
     </style>
+
+    <!-- The pause screen must appear at once: no animation and no splash icon. -->
+    <style name="Theme.Altius.Blocker">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowSplashScreenBackground">@color/window_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
 </resources>

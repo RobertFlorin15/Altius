@@ -19,6 +19,15 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 ./gradlew installDebug
 ```
 
+## Turn it on
+
+1. Open Altius and tap **Turn on**. Read the screen and agree.
+2. In Settings, open **Installed apps → Altius** and switch it on.
+3. If you installed an APK file and Android says the setting is restricted: Altius app info → ⋮ → **Allow restricted settings**.
+4. On Samsung: Altius app info → Battery → **Unrestricted**, so the system keeps the service running.
+
+Then add apps in **Rules** and pick **Pause** or **Block**.
+
 ## Checks
 
 ```bash
@@ -27,15 +36,18 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 
 ## Layout
 
-| Path | What |
+| Path (in `app/src/main/kotlin/.../altius`) | What |
 |---|---|
-| `app/src/main/kotlin/.../core/design` | Colors, type, dither art |
-| `tools/make_launcher_icon.py` | Rebuilds the app icon from `logo/v1.webp` |
-| `design/mockups` | Screen mockups |
+| `blocker/` | Accessibility service, pause and block screen, consent screen |
+| `blocker/BlockGate.kt` | When to stop an app and how each open ended (unit tested) |
+| `rules/`, `stats/` | Rules and Today screens |
+| `core/data`, `core/design` | Room database, colors, type, dither art |
+
+Also: `tools/make_launcher_icon.py` rebuilds the icon from `logo/v1.webp`; `design/mockups` holds the screen mockups; `app/schemas` holds database schemas for migrations.
 
 ## Privacy
 
-No internet permission. Cloud backup is off. Data stays on the phone.
+The Accessibility service only learns which app opens; it cannot read the screen. No internet permission. Cloud backup is off. Data stays on the phone.
 
 ## Third-party
 

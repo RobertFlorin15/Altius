@@ -1,0 +1,102 @@
+package io.github.robertflorin15.altius.rules
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.robertflorin15.altius.R
+import io.github.robertflorin15.altius.core.design.AltiusColors
+import io.github.robertflorin15.altius.core.design.AltiusType
+import io.github.robertflorin15.altius.core.design.ModePicker
+import io.github.robertflorin15.altius.core.design.OutlineButton
+
+@Composable
+fun RulesScreen(onAddApp: () -> Unit, modifier: Modifier = Modifier) {
+    val viewModel: RulesViewModel = viewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(viewModel) {
+        viewModel.refreshApps()
+        onPauseOrDispose {}
+    }
+
+    Column(modifier.fillMaxSize()) {
+        Text(stringResource(R.string.rules_label).uppercase(), style = AltiusType.Label, color = AltiusColors.Muted)
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.rules_title), style = AltiusType.Heading)
+        Spacer(Modifier.height(8.dp))
+
+        val managed = state?.managed
+        when {
+            managed == null -> Empty(stringResource(R.string.loading_apps), Modifier.weight(1f))
+            managed.isEmpty() -> Empty(stringResource(R.string.rules_empty), Modifier.weight(1f))
+            else -> LazyColumn(Modifier.weight(1f)) {
+                items(managed, key = { it.app.packageName }) { managedApp ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AppIcon(managedApp.app)
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            managedApp.app.label,
+                            Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        ModePicker(managedApp.mode) { viewModel.setMode(managedApp.app.packageName, it) }
+                    }
+                    HorizontalDivider(color = AltiusColors.Surface)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        OutlineButton(stringResource(R.string.rules_add), onAddApp)
+    }
+}
+
+@Composable
+internal fun AppIcon(app: InstalledApp) {
+    Image(
+        bitmap = app.icon,
+        contentDescription = null,
+        modifier = Modifier
+            .size(38.dp)
+            .clip(RoundedCornerShape(11.dp)),
+    )
+}
+
+@Composable
+private fun Empty(text: String, modifier: Modifier) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Text(text, color = AltiusColors.Muted, textAlign = TextAlign.Center)
+    }
+}
