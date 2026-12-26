@@ -1,0 +1,4 @@
+# Keep each script runnable on its own system, whatever the local git settings are.
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
