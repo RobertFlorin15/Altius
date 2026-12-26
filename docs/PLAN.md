@@ -118,13 +118,13 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 
 | Piece | Role |
 |---|---|
-| Foreground service (`specialUse`) | Checks every ~0.5 s which app is in front, only while the screen is on |
-| `UsageStatsManager` | Front app and time per app ("Usage access" permission) |
-| Opaque full-screen Activity | Pause or Block; the "Display over other apps" permission lets it start |
+| `AccessibilityService` | Tells Altius which app just came to the front, instantly |
+| Opaque full-screen Activity | Pause or Block, started by the service |
+| `UsageStatsManager` | Time per app for statistics ("Usage access" permission, phase 3) |
 | Room (SQLite) | Rules, attempts, sessions |
 | Glance | Widgets |
 
-**No Accessibility.** Google requires [narrower APIs when possible](https://support.google.com/googleplay/android-developer/answer/9888170), and for whole apps it is possible ([implementation example](https://dev.to/rexa/how-to-block-apps-on-android-without-an-accessibilityservice-5gog)). Altius cannot read the screen. The cost: the screen appears within ~1 s, not instantly, and there is a permanent notification.
+**Accessibility (decided).** The service sets `canRetrieveWindowContent="false"`: it gets the name of the app in front, not what is on the screen. Trade-off: Google asks for [narrower APIs when possible](https://support.google.com/googleplay/android-developer/answer/9888170), so a later Play Store review may reject it.
 
 - Rule: the strictest one wins. Limit reached, focus or schedule → Block.
 - Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, delaySec, dailyLimitMin)`, `Attempt(id, package, at, outcome, chosenMin)`, `DailyUsage(date, package, minutes)`.
@@ -138,18 +138,18 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 |---|---|---|---|
 | Install over cable (ADB) | 0 | You | Turn off Samsung [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) |
 | APK + [limited distribution account](https://developer.android.com/developer-verification/guides/limited-distribution) | 0 | Up to 50 devices | [Google verification goes global in 2027](https://developer.android.com/blog/posts/android-developer-verification-2027); friends allow [restricted settings](https://support.google.com/android/answer/12623953) |
-| Google Play | $25 once | Anyone | [12 testers, 14 days](https://support.google.com/googleplay/android-developer/answer/14151465) + a justification for the permanent service |
+| Google Play | $25 once | Anyone | [12 testers, 14 days](https://support.google.com/googleplay/android-developer/answer/14151465) + [Accessibility declaration and consent screen](https://support.google.com/googleplay/android-developer/answer/10964491) |
 
 **Decided:** ADB for now. We write the consent screen from the start, so Play stays possible.
 
 ## 11. Phases
 
-One phase per session (or several sessions for big phases), local commit, you review and push. Thresholds are proposals.
+One phase per session (or several sessions for big phases), one commit per step, push when you allow it. Thresholds are proposals.
 
 | Phase | Output | Done when |
 |---|---|---|
-| 0 | Project skeleton, style, `v1` icon | The app starts on your phone |
-| 1 | Allow/Pause/Block per app; log; consent screen | The screen appears under 1 s; 3 days without a crash |
+| 0 (built 26 Dec) | Project skeleton, style, `v1` icon | The app starts on your phone |
+| 1 | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
 | 2 | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
 | 3 | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
 | 4 | Widgets: heatmap, scroll today, closed | They update after every stop |
@@ -164,10 +164,11 @@ Version 1 = phases 0–4.
 
 | Risk | Answer |
 |---|---|
-| Samsung stops the service in the background | Battery "Unrestricted"; the app tells you if it is stopped |
-| The app is visible for a moment before the pause | If it bothers you, we switch to `AccessibilityService` |
+| Samsung stops the service in the background | Battery "Unrestricted"; the app tells you if the service is off |
+| [Android 17 Advanced Protection](https://thehackernews.com/2026/10/android-17-advanced-protection-locks.html) blocks the service | With that mode on, Altius does not work |
+| Some banking apps refuse to run with accessibility services | We test with your bank in phase 1 |
 | Video or sound keeps playing behind | Opaque screen; we test TikTok and YouTube in phase 1 |
-| You remove the permissions yourself | The app warns you; loosening a rule waits 24 h (v1.1) |
+| You turn the service off yourself | The app warns you; loosening a rule waits 24 h (v1.1) |
 | Data about which apps you use | Stays on the phone; no internet permission |
 
 ## 13. Notes for part 2 (from your prompt)
@@ -187,4 +188,5 @@ Version 1 = phases 0–4.
 | Style: dots and pixels, monochrome | Decided |
 | Logo: `v1` everywhere | Decided |
 | Files and app in English | Decided |
-| Detection without Accessibility | Recommended; say if you want otherwise |
+| Detection: `AccessibilityService` | Decided |
+| Application id: `io.github.robertflorin15.altius` | Decided (permanent once on Play) |
