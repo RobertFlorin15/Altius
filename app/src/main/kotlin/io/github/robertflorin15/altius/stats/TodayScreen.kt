@@ -56,14 +56,14 @@ fun TodayScreen(onNeedUsageAccess: () -> Unit, modifier: Modifier = Modifier) {
         return
     }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        if (current.scrollMin == null) {
+        if (current.usedMin == null) {
             AlertBanner(
                 text = stringResource(R.string.today_usage_banner),
                 action = stringResource(R.string.service_off_action),
                 onAction = onNeedUsageAccess,
             )
         } else {
-            Scroll(current.scrollMin, current.averageMin)
+            Used(current.usedMin, current.averageMin)
             Spacer(Modifier.height(16.dp))
             DotChart(current.chart, stringResource(R.string.today_chart, CHART_DAYS))
             Spacer(Modifier.height(24.dp))
@@ -82,7 +82,7 @@ fun TodayScreen(onNeedUsageAccess: () -> Unit, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(20.dp))
         Closed(current.closed, current.opens)
-        if (current.scrollMin != null) {
+        if (current.usedMin != null) {
             Spacer(Modifier.height(12.dp))
             current.apps.forEach { AppRow(it) }
         }
@@ -95,8 +95,8 @@ private fun Label(text: String) {
 }
 
 @Composable
-private fun Scroll(minutes: Int, average: Int?) {
-    Label(stringResource(R.string.today_scroll))
+private fun Used(minutes: Int, average: Int?) {
+    Label(stringResource(R.string.today_used))
     val unit = SpanStyle(fontSize = 22.sp, color = AltiusColors.Muted)
     val hours = stringResource(R.string.unit_hours)
     val mins = stringResource(R.string.unit_minutes)

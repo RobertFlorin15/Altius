@@ -16,6 +16,7 @@ import io.github.robertflorin15.altius.core.data.AppMode
 import io.github.robertflorin15.altius.core.data.AppRule
 import io.github.robertflorin15.altius.usage.UsageReader
 import io.github.robertflorin15.altius.usage.saveFinishedDays
+import io.github.robertflorin15.altius.widgets.requestWidgetUpdate
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +36,7 @@ class AppWatchService : AccessibilityService() {
     private val usage by lazy { UsageReader(this) }
     private var rules: Map<String, AppRule> = emptyMap()
     private var neverBlocked: Set<String> = emptySet()
+    private var homes: Set<String> = emptySet()
     private var foreground: String? = null
     private var timeCheck: Job? = null
     private var connected = false
@@ -49,12 +51,14 @@ class AppWatchService : AccessibilityService() {
                 altius.gate.onScreenOff()
             } else if (!getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
                 foreground?.let { enforce(it, isActivity = true, StopReason.RULE) }
+                refreshWidgetsOnHome()
             }
         }
     }
 
     override fun onServiceConnected() {
         neverBlocked = protectedPackages(this)
+        homes = homePackages(this)
         val screenEvents = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
             addAction(Intent.ACTION_SCREEN_ON) // phones without a lock screen
             addAction(Intent.ACTION_USER_PRESENT)
@@ -82,6 +86,7 @@ class AppWatchService : AccessibilityService() {
         if (isActivity && packageName !in SYSTEM_SURFACES && packageName != foreground) {
             foreground = packageName
             timeCheck?.cancel()
+            refreshWidgetsOnHome()
         }
         enforce(packageName, isActivity, StopReason.RULE)
     }
@@ -100,6 +105,11 @@ class AppWatchService : AccessibilityService() {
         if (connected) unregisterReceiver(screen)
         scope.cancel()
         super.onDestroy()
+    }
+
+    /** Widgets are seen on the home screen, so their numbers are refreshed on the way there. */
+    private fun refreshWidgetsOnHome() {
+        if (foreground in homes) requestWidgetUpdate(this)
     }
 
     private fun ruleFor(packageName: String): AppRule? =

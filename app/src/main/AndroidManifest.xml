@@ -57,5 +57,41 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service" />
         </service>
+
+        <receiver
+            android:name=".widgets.HeatmapWidget"
+            android:exported="false"
+            android:label="@string/widget_heatmap_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_heatmap" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.UsedTodayWidget"
+            android:exported="false"
+            android:label="@string/widget_used_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_used" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.ClosedWidget"
+            android:exported="false"
+            android:label="@string/widget_closed_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_closed" />
+        </receiver>
     </application>
 </manifest>

@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.robertflorin15.altius.altius
-import io.github.robertflorin15.altius.core.data.DailyUsage
 import io.github.robertflorin15.altius.core.data.startOfToday
 import io.github.robertflorin15.altius.rules.InstalledApp
 import io.github.robertflorin15.altius.rules.rulableApps
@@ -24,13 +23,13 @@ import kotlinx.coroutines.withContext
 
 data class AppTime(val app: InstalledApp, val minutes: Int)
 
-/** "Scroll" is time on the apps in Rules. Time fields are null without "Usage access". */
+/** "Used" is time on the apps in Rules. Time fields are null without "Usage access". */
 data class TodayState(
     val opens: Int,
     val closed: Int,
     val hasRules: Boolean,
     val hasLimits: Boolean,
-    val scrollMin: Int?,
+    val usedMin: Int?,
     val averageMin: Int?,
     /** Oldest first, today last. */
     val chart: List<Int?>,
@@ -62,22 +61,18 @@ class TodayViewModel(application: Application) : AndroidViewModel(application) {
             database.dailyUsage().observeSince(heatmapStart(now.today).toEpochDay()),
         ) { opens, closed, rules, rows ->
             val ruled = rules.associateBy { it.packageName }
-            val todayRows = now.used?.let { used ->
-                ruled.values.map {
-                    DailyUsage(now.today.toEpochDay(), it.packageName, used[it.packageName] ?: 0, it.dailyLimitMin)
-                }
-            }
-            val past = rows.groupBy { LocalDate.ofEpochDay(it.date) }
-            val days = if (todayRows.isNullOrEmpty()) past else past + (now.today to todayRows)
-            val scroll = todayRows?.let { list -> (list.sumOf { it.millis } / 60_000).toInt() }
+            val todayRows = now.used?.let { todayRows(now.today, it, rules) }
+            val past = daysWithToday(rows, now.today, emptyList())
+            val days = daysWithToday(rows, now.today, todayRows.orEmpty())
+            val used = todayRows?.let(::totalMinutes)
             TodayState(
                 opens = opens,
                 closed = closed,
                 hasRules = rules.isNotEmpty(),
                 hasLimits = rules.any { it.dailyLimitMin != null },
-                scrollMin = scroll,
+                usedMin = used,
                 averageMin = dailyAverage(past, now.today),
-                chart = chartDays(past, now.today) + scroll,
+                chart = chartDays(past, now.today) + used,
                 heatmap = heatmap(days, now.today),
                 apps = now.installed
                     .filter { it.packageName in ruled }

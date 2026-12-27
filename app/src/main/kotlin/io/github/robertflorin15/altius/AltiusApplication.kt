@@ -7,6 +7,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import io.github.robertflorin15.altius.blocker.BlockGate
 import io.github.robertflorin15.altius.blocker.SYSTEM_SURFACES
 import io.github.robertflorin15.altius.core.data.AltiusDatabase
+import io.github.robertflorin15.altius.widgets.requestWidgetUpdate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,7 +33,12 @@ class AltiusApplication : Application() {
         BlockGate(
             ignoredPackages = SYSTEM_SURFACES,
             wallClock = System::currentTimeMillis,
-            onAttemptEnded = { attempt -> scope.launch { database.attempts().insert(attempt) } },
+            onAttemptEnded = { attempt ->
+                scope.launch {
+                    database.attempts().insert(attempt)
+                    requestWidgetUpdate(this@AltiusApplication)
+                }
+            },
         )
     }
 }

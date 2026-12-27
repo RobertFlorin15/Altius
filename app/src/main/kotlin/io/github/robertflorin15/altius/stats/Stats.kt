@@ -1,5 +1,6 @@
 package io.github.robertflorin15.altius.stats
 
+import io.github.robertflorin15.altius.core.data.AppRule
 import io.github.robertflorin15.altius.core.data.DailyUsage
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -7,6 +8,25 @@ import java.time.LocalDate
 const val HEATMAP_WEEKS = 12
 const val CHART_DAYS = 14
 private const val AVERAGE_DAYS = 7
+
+/** A full column of dots is at least this long, so a few minutes stay a few dots. */
+const val CHART_MIN_SCALE = 60
+
+/** Today's use of the apps in [rules], in the same shape as the saved days. */
+fun todayRows(today: LocalDate, used: Map<String, Long>, rules: List<AppRule>): List<DailyUsage> =
+    rules.map { DailyUsage(today.toEpochDay(), it.packageName, used[it.packageName] ?: 0, it.dailyLimitMin) }
+
+/** Saved days by date, with today's rows added when there are any. */
+fun daysWithToday(
+    saved: List<DailyUsage>,
+    today: LocalDate,
+    todayRows: List<DailyUsage>,
+): Map<LocalDate, List<DailyUsage>> {
+    val past = saved.groupBy { LocalDate.ofEpochDay(it.date) }
+    return if (todayRows.isEmpty()) past else past + (today to todayRows)
+}
+
+fun totalMinutes(rows: List<DailyUsage>): Int = (rows.sumOf { it.millis } / 60_000).toInt()
 
 /** How a day went against the daily limits, from worst to best. */
 enum class DayLevel { UNKNOWN, OVER, NEAR, UNDER, FAR_UNDER }
@@ -25,25 +45,27 @@ fun dayLevel(rows: List<DailyUsage>): DayLevel {
 }
 
 /** The Monday that starts the first column of the heatmap. */
-fun heatmapStart(today: LocalDate): LocalDate =
-    today.with(DayOfWeek.MONDAY).minusWeeks(HEATMAP_WEEKS - 1L)
+fun heatmapStart(today: LocalDate, weeks: Int = HEATMAP_WEEKS): LocalDate =
+    today.with(DayOfWeek.MONDAY).minusWeeks(weeks - 1L)
 
 /** One level per day, Monday first, from [heatmapStart] to [today]. */
-fun heatmap(days: Map<LocalDate, List<DailyUsage>>, today: LocalDate): List<DayLevel> =
-    generateSequence(heatmapStart(today)) { it.plusDays(1) }
+fun heatmap(
+    days: Map<LocalDate, List<DailyUsage>>,
+    today: LocalDate,
+    weeks: Int = HEATMAP_WEEKS,
+): List<DayLevel> =
+    generateSequence(heatmapStart(today, weeks)) { it.plusDays(1) }
         .takeWhile { it <= today }
         .map { dayLevel(days[it].orEmpty()) }
         .toList()
 
-private fun minutes(rows: List<DailyUsage>): Int = (rows.sumOf { it.millis } / 60_000).toInt()
-
 /** Minutes for the finished days shown in the chart, oldest first. Null if unknown. */
 fun chartDays(days: Map<LocalDate, List<DailyUsage>>, today: LocalDate): List<Int?> =
-    (CHART_DAYS - 1 downTo 1).map { ago -> days[today.minusDays(ago.toLong())]?.let(::minutes) }
+    (CHART_DAYS - 1 downTo 1).map { ago -> days[today.minusDays(ago.toLong())]?.let(::totalMinutes) }
 
 /** Average minutes over the saved days of the past week. Null without any. */
 fun dailyAverage(days: Map<LocalDate, List<DailyUsage>>, today: LocalDate): Int? {
-    val known = (1..AVERAGE_DAYS).mapNotNull { days[today.minusDays(it.toLong())]?.let(::minutes) }
+    val known = (1..AVERAGE_DAYS).mapNotNull { days[today.minusDays(it.toLong())]?.let(::totalMinutes) }
     return if (known.isEmpty()) null else known.sum() / known.size
 }
 

@@ -103,16 +103,16 @@ Your gym plan stays valid: Drift → Room, Riverpod → ViewModel + Flow, `fl_ch
 
 ## 8. Widgets
 
-Kotlin supports them. We use [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance) (stable version [1.2.0](https://developer.android.com/jetpack/androidx/releases/glance)).
+Kotlin supports them. We use Android's own app widgets: each one is drawn as a single picture, so it can use Inter and the dots, with no extra library.
 
 | Widget | Shows | Phase |
 |---|---|---|
 | Heatmap | Days under the limit | 4 |
-| Scroll today | Minutes + last 7 days | 4 |
+| Used today | Minutes + last 7 days | 4 |
 | Closed | Opens you stopped today | 4 |
 | Focus | "30 min" button | 5 |
 
-Limits: a widget [is not a regular Compose screen](https://developer.android.com/develop/ui/compose/glance/create-app-widget). We draw the dots as an image, without animations. The widget updates when the app sends it new data.
+Limits: widgets have no animations. They are redrawn after every pause or block, each time you return to the home screen, and every 30 minutes.
 
 ## 9. Architecture (part 1)
 
@@ -122,7 +122,7 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 | Opaque full-screen Activity | Pause or Block, started by the service |
 | `UsageStatsManager` | Time per app, for daily limits and statistics; needs "Usage access" |
 | Room (SQLite) | Rules, attempts, sessions |
-| Glance | Widgets |
+| App widgets (`RemoteViews`) | Widgets |
 
 **Accessibility (decided).** The service sets `canRetrieveWindowContent="false"`: it gets the name of the app in front, not what is on the screen. Trade-off: Google asks for [narrower APIs when possible](https://support.google.com/googleplay/android-developer/answer/9888170), so a later Play Store review may reject it.
 
@@ -156,7 +156,7 @@ One phase per session (or several sessions for big phases), one commit per step,
 | 1 (built 27 Dec) | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
 | 2 (built 27 Dec) | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
 | 3 (built 27 Dec) | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
-| 4 | Widgets: heatmap, scroll today, closed | They update after every stop |
+| 4 (built 28 Dec) | Widgets: heatmap, used today, closed | They update after every stop |
 | 5 (v1.1) | Focus, schedules, delay on loosening rules | Rules start on their own at the set time |
 | 6 (v1.1) | Recap and animated intro | Looks like the mockup |
 

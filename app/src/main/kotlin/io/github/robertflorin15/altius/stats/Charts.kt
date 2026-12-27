@@ -18,9 +18,6 @@ import io.github.robertflorin15.altius.core.design.AltiusColors
 
 private const val DOTS = 12
 
-/** A full column is at least this long, so a few minutes stay a few dots. */
-private const val MIN_SCALE = 60
-
 /** One column of dots per day, today in ink. */
 @Composable
 fun DotChart(days: List<Int?>, description: String, modifier: Modifier = Modifier) {
@@ -33,7 +30,7 @@ fun DotChart(days: List<Int?>, description: String, modifier: Modifier = Modifie
         val column = size.width / days.size
         val step = size.height / DOTS
         val radius = step * 0.34f
-        val max = days.maxOf { it ?: 0 }.coerceAtLeast(MIN_SCALE)
+        val max = days.maxOf { it ?: 0 }.coerceAtLeast(CHART_MIN_SCALE)
         days.forEachIndexed { index, minutes ->
             val x = column * (index + 0.5f)
             val count = dotCount(minutes ?: 0, max, DOTS)
@@ -50,7 +47,7 @@ fun DotChart(days: List<Int?>, description: String, modifier: Modifier = Modifie
     }
 }
 
-private fun DayLevel.color(): Color = when (this) {
+internal fun DayLevel.color(): Color = when (this) {
     DayLevel.UNKNOWN -> Color.Transparent
     DayLevel.OVER -> Color(0xFF1C1C1A)
     DayLevel.NEAR -> Color(0xFF3D3D3B)
