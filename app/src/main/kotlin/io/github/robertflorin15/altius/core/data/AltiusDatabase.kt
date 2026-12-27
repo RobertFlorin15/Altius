@@ -4,6 +4,7 @@ import androidx.room3.AutoMigration
 import androidx.room3.Dao
 import androidx.room3.Database
 import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.RoomDatabase
 import androidx.room3.Upsert
@@ -35,15 +36,26 @@ interface AttemptDao {
     suspend fun countFor(packageName: String, since: Long): Int
 }
 
+@Dao
+interface DailyUsageDao {
+    /** A finished day does not change, so saved rows stay as they are. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertNew(rows: List<DailyUsage>)
+
+    @Query("SELECT * FROM daily_usage WHERE date >= :since")
+    fun observeSince(since: Long): Flow<List<DailyUsage>>
+}
+
 @Database(
-    entities = [AppRule::class, Attempt::class],
-    version = 2,
-    // 2 adds AppRule.dailyLimitMin and Attempt.chosenMin.
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    entities = [AppRule::class, Attempt::class, DailyUsage::class],
+    version = 3,
+    // 2 adds AppRule.dailyLimitMin and Attempt.chosenMin. 3 adds DailyUsage.
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class AltiusDatabase : RoomDatabase() {
     abstract fun rules(): RuleDao
     abstract fun attempts(): AttemptDao
+    abstract fun dailyUsage(): DailyUsageDao
 }
 
 /** Local midnight, in epoch milliseconds. */

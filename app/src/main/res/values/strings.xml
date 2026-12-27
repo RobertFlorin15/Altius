@@ -15,7 +15,19 @@
         <item quantity="one">open today</item>
         <item quantity="other">opens today</item>
     </plurals>
-    <string name="today_closed" tools:ignore="PluralsCandidate">%1$d closed</string>
+    <string name="today_scroll">Scroll today</string>
+    <string name="today_on_rules">Time on the apps in Rules</string>
+    <string name="today_average">Daily average: %1$s</string>
+    <string name="today_chart" tools:ignore="PluralsCandidate">Minutes per day, last %1$d days</string>
+    <string name="today_weeks" tools:ignore="PluralsCandidate">%1$d weeks</string>
+    <string name="today_under_limit">Under limit</string>
+    <string name="today_heatmap">Days under the daily limits</string>
+    <string name="today_brighter">Brighter is further under your limits.</string>
+    <string name="today_no_limits">Set a daily limit in Rules to fill this.</string>
+    <string name="today_closed">Closed</string>
+    <string name="today_usage_banner">Statistics need usage access</string>
+    <string name="unit_hours">h</string>
+    <string name="unit_minutes">min</string>
     <string name="today_empty">Pick apps in Rules, then open one.</string>
 
     <string name="rules_label">Rules</string>
@@ -45,7 +57,7 @@
     <string name="limit_sheet_hint">After the limit, the app is blocked until midnight.</string>
 
     <string name="usage_title">Allow usage access</string>
-    <string name="usage_intro">Daily limits need to know how long you used an app today.</string>
+    <string name="usage_intro">Daily limits and statistics need to know how long you use your apps.</string>
     <string name="usage_sees">How long each app was on screen, as Android records it.</string>
     <string name="usage_hint">In Settings, find Altius and turn on usage access. If Android says the setting is restricted, open Altius app info → ⋮ → Allow restricted settings, then try again.</string>
     <string name="usage_agree">Agree and open settings</string>
@@ -65,7 +77,7 @@
     <string name="disclosure_sees_title">What it sees</string>
     <string name="disclosure_sees">Which app opens. Never what is on the screen or what you type.</string>
     <string name="disclosure_keeps_title">What it keeps</string>
-    <string name="disclosure_keeps">Your rules, and when you opened a paused or blocked app.</string>
+    <string name="disclosure_keeps">Your rules, when you opened a paused or blocked app, and minutes per day for apps in Rules.</string>
     <string name="disclosure_where_title">Where it stays</string>
     <string name="disclosure_where">On this phone only. Altius has no internet access.</string>
     <string name="disclosure_hint">In Settings, open Installed apps → Altius and turn it on. If Android says the setting is restricted, open Altius app info → ⋮ → Allow restricted settings, then try again.</string>

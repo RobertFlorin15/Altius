@@ -97,7 +97,7 @@ fun AltiusApp() {
                     Spacer(Modifier.height(16.dp))
                     Box(Modifier.weight(1f)) {
                         when (tab) {
-                            Tab.Today -> TodayScreen()
+                            Tab.Today -> TodayScreen(onNeedUsageAccess = { step = Step.UsageAccess })
                             Tab.Rules -> RulesScreen(
                                 onAddApp = { step = Step.AddApp },
                                 onNeedUsageAccess = { step = Step.UsageAccess },

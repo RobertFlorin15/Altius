@@ -1,5 +1,8 @@
 package io.github.robertflorin15.altius.usage
 
+import java.time.LocalDate
+import java.time.ZoneId
+
 /** The parts of a system usage event that time counting needs. */
 data class UsageEvent(val type: Type, val time: Long, val packageName: String, val className: String) {
     enum class Type { RESUMED, PAUSED, STOPPED, SCREEN_OFF }
@@ -45,4 +48,22 @@ fun foregroundMillis(events: Sequence<UsageEvent>, from: Long, to: Long): Map<St
     }
     frontSince.keys.toList().forEach { leave(it, to) }
     return total
+}
+
+/**
+ * [foregroundMillis] for each of [days] that the log covers from its start.
+ * Android keeps events for a few days only. [events] are in order.
+ */
+fun usagePerDay(
+    events: List<UsageEvent>,
+    days: List<LocalDate>,
+    zone: ZoneId,
+): Map<LocalDate, Map<String, Long>> {
+    val logStart = events.firstOrNull()?.time ?: return emptyMap()
+    fun startOf(day: LocalDate) = day.atStartOfDay(zone).toInstant().toEpochMilli()
+    return days.filter { startOf(it) >= logStart }.associateWith { day ->
+        val from = startOf(day)
+        val to = startOf(day.plusDays(1))
+        foregroundMillis(events.asSequence().filter { it.time in from until to }, from, to)
+    }
 }

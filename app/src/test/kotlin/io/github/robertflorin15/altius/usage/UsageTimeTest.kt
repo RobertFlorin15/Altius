@@ -4,6 +4,8 @@ import io.github.robertflorin15.altius.usage.UsageEvent.Type.PAUSED
 import io.github.robertflorin15.altius.usage.UsageEvent.Type.RESUMED
 import io.github.robertflorin15.altius.usage.UsageEvent.Type.SCREEN_OFF
 import io.github.robertflorin15.altius.usage.UsageEvent.Type.STOPPED
+import java.time.LocalDate
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -69,5 +71,23 @@ class UsageTimeTest {
             to = 1_000,
         )
         assertEquals(mapOf("insta" to 100L, "tiktok" to 300L), times)
+    }
+
+    @Test
+    fun `days are counted only when the log covers them from the start`() {
+        val day = 86_400_000L
+        val first = LocalDate.ofEpochDay(1)
+        val times = usagePerDay(
+            listOf(
+                event(RESUMED, day + 100),
+                event(PAUSED, day + 200),
+                event(RESUMED, 2 * day - 50),
+                event(PAUSED, 2 * day + 30),
+            ),
+            days = listOf(first, first.plusDays(1), first.plusDays(2)),
+            zone = ZoneOffset.UTC,
+        )
+        // Day 1 starts before the log does. Day 2 gets the visit that crossed midnight.
+        assertEquals(mapOf(first.plusDays(1) to mapOf("insta" to 30L), first.plusDays(2) to emptyMap()), times)
     }
 }

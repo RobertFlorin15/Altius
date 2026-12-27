@@ -120,7 +120,7 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 |---|---|
 | `AccessibilityService` | Tells Altius which app just came to the front, instantly |
 | Opaque full-screen Activity | Pause or Block, started by the service |
-| `UsageStatsManager` | Time per app today, for daily limits (statistics in phase 3); needs "Usage access" |
+| `UsageStatsManager` | Time per app, for daily limits and statistics; needs "Usage access" |
 | Room (SQLite) | Rules, attempts, sessions |
 | Glance | Widgets |
 
@@ -131,7 +131,7 @@ Limits: a widget [is not a regular Compose screen](https://developer.android.com
 - "Continue" asks "How long?" (1, 3, 5, 10, 15 or 30 min). Leaving the app or locking the phone ends it, so every new visit is paused. When the time is up, the pause returns, also while the app is open.
 - Daily limit per app, counted from Android's usage log. At the limit the app is blocked until midnight, even mid-session, even in Allow mode. Usage access is asked when the first limit is set.
 - Never paused or blocked: home screen, phone, Settings, Altius.
-- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, dailyLimitMin)`, `Attempt(id, package, at, mode, outcome, chosenMin)`. Later: `delaySec`, `DailyUsage(date, package, minutes)` (phase 3).
+- Data: `AppRule(package, mode: ALLOW|PAUSE|BLOCK, dailyLimitMin)`, `Attempt(id, package, at, mode, outcome, chosenMin)`. `DailyUsage(date, package, millis, limitMin)` keeps finished days for apps in Rules, because Android forgets its usage log after a few days. Later: `delaySec`.
 - App list: launcher `<queries>`, without `QUERY_ALL_PACKAGES`.
 - Packages: `core/`, `blocker/`, `rules/`, `usage/`, `stats/`, `widgets/`, `settings/`; later `focus/`, `gym/`, `health/`.
 - `minSdk 33` (Android 13), so we can generate dither with AGSL shaders.
@@ -155,7 +155,7 @@ One phase per session (or several sessions for big phases), one commit per step,
 | 0 (built 26 Dec) | Project skeleton, style, `v1` icon | The app starts on your phone |
 | 1 (built 27 Dec) | Accessibility service; Allow/Pause/Block per app; log; consent screen | The screen appears under 0.5 s; 3 days without a crash |
 | 2 (built 27 Dec) | "How long?" and daily limits | The pause returns on expiry; over the limit means Block |
-| 3 | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
+| 3 (built 27 Dec) | Home: statistics, dots, heatmap | Within 5% of Digital Wellbeing |
 | 4 | Widgets: heatmap, scroll today, closed | They update after every stop |
 | 5 (v1.1) | Focus, schedules, delay on loosening rules | Rules start on their own at the set time |
 | 6 (v1.1) | Recap and animated intro | Looks like the mockup |

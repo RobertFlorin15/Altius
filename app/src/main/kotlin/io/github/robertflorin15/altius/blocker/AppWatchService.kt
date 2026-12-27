@@ -15,6 +15,8 @@ import io.github.robertflorin15.altius.altius
 import io.github.robertflorin15.altius.core.data.AppMode
 import io.github.robertflorin15.altius.core.data.AppRule
 import io.github.robertflorin15.altius.usage.UsageReader
+import io.github.robertflorin15.altius.usage.saveFinishedDays
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,6 +38,7 @@ class AppWatchService : AccessibilityService() {
     private var foreground: String? = null
     private var timeCheck: Job? = null
     private var connected = false
+    private var historySavedOn: LocalDate? = null
     private val activityCache = HashMap<String, Boolean>()
 
     /** Locking ends "Continue"; unlocking checks the app left in front. */
@@ -74,6 +77,7 @@ class AppWatchService : AccessibilityService() {
         val packageName = event.packageName?.toString() ?: return
         val className = event.className?.toString()
         if (className == BlockerActivity::class.java.name) return
+        saveHistoryOncePerDay()
         val isActivity = isActivity(packageName, className)
         if (isActivity && packageName !in SYSTEM_SURFACES && packageName != foreground) {
             foreground = packageName
@@ -83,6 +87,14 @@ class AppWatchService : AccessibilityService() {
     }
 
     override fun onInterrupt() = Unit
+
+    /** Android forgets old usage, so history is saved even if Altius is not opened. */
+    private fun saveHistoryOncePerDay() {
+        val today = LocalDate.now()
+        if (today == historySavedOn) return
+        historySavedOn = today
+        scope.launch { saveFinishedDays(this@AppWatchService) }
+    }
 
     override fun onDestroy() {
         if (connected) unregisterReceiver(screen)

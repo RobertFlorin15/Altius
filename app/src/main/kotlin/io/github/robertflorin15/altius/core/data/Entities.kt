@@ -30,3 +30,14 @@ data class Attempt(
     /** Minutes picked on "How long?" when the user continued. */
     val chosenMin: Int? = null,
 )
+
+/** Time one app in Rules was on screen on a finished day. */
+@Entity(tableName = "daily_usage", primaryKeys = ["date", "packageName"])
+data class DailyUsage(
+    /** Days since 1970-01-01, local time. */
+    val date: Long,
+    val packageName: String,
+    val millis: Long,
+    /** The daily limit when the day was saved. */
+    val limitMin: Int?,
+)

@@ -18,8 +18,8 @@ android {
         applicationId = "io.github.robertflorin15.altius"
         minSdk = 33
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.1"
+        versionCode = 5
+        versionName = "0.4.0"
     }
 
     buildFeatures {

@@ -6,8 +6,10 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.os.Process
 import io.github.robertflorin15.altius.core.data.startOfToday
+import java.time.LocalDate
+import java.time.ZoneId
 
-/** Reads today's time per app from the system. Needs "Usage access". */
+/** Reads time per app from the system. Needs "Usage access". */
 class UsageReader(private val context: Context) {
     private val manager = context.getSystemService(UsageStatsManager::class.java)
 
@@ -27,6 +29,18 @@ class UsageReader(private val context: Context) {
         val from = startOfToday()
         val to = System.currentTimeMillis()
         return foregroundMillis(read(manager.queryEvents(from, to)), from, to)
+    }
+
+    /** Time per app for the last [count] days before today. Null without access. */
+    fun finishedDays(count: Int): Map<LocalDate, Map<String, Long>>? {
+        if (!hasAccess()) return null
+        val zone = ZoneId.systemDefault()
+        val today = LocalDate.now()
+        val days = (count downTo 1).map { today.minusDays(it.toLong()) }
+        // One day more, to see whether the log covers the oldest day from its start.
+        val from = days.first().minusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val events = read(manager.queryEvents(from, startOfToday())).toList()
+        return usagePerDay(events, days, zone)
     }
 
     private fun read(events: UsageEvents): Sequence<UsageEvent> = sequence {
