@@ -15,7 +15,7 @@
         <item quantity="one">open today</item>
         <item quantity="other">opens today</item>
     </plurals>
-    <string name="today_scroll">Scroll today</string>
+    <string name="today_scroll">Used today</string>
     <string name="today_on_rules">Time on the apps in Rules</string>
     <string name="today_average">Daily average: %1$s</string>
     <string name="today_chart" tools:ignore="PluralsCandidate">Minutes per day, last %1$d days</string>
