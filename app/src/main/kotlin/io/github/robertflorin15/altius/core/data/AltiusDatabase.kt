@@ -47,15 +47,25 @@ interface DailyUsageDao {
 }
 
 @Database(
-    entities = [AppRule::class, Attempt::class, DailyUsage::class],
-    version = 3,
-    // 2 adds AppRule.dailyLimitMin and Attempt.chosenMin. 3 adds DailyUsage.
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    entities = [
+        AppRule::class, Attempt::class, DailyUsage::class,
+        Exercise::class, WorkoutTemplate::class, TemplateExercise::class,
+        WorkoutSession::class, SessionExercise::class, SetLog::class, ExerciseFlag::class,
+    ],
+    version = 4,
+    // 2 adds AppRule.dailyLimitMin and Attempt.chosenMin. 3 adds DailyUsage. 4 adds the gym tables.
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+    ],
 )
 abstract class AltiusDatabase : RoomDatabase() {
     abstract fun rules(): RuleDao
     abstract fun attempts(): AttemptDao
     abstract fun dailyUsage(): DailyUsageDao
+    abstract fun gym(): GymDao
+    abstract fun backup(): BackupDao
 }
 
 /** Local midnight, in epoch milliseconds. */

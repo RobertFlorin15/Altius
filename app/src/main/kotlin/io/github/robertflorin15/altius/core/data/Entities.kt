@@ -3,13 +3,17 @@ package io.github.robertflorin15.altius.core.data
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
+import kotlinx.serialization.Serializable
 
 /** What happens when an app is opened. */
+@Serializable
 enum class AppMode { ALLOW, PAUSE, BLOCK }
 
 /** How a pause or block screen ended. */
+@Serializable
 enum class Outcome { CONTINUED, CLOSED }
 
+@Serializable
 @Entity(tableName = "app_rules")
 data class AppRule(
     @PrimaryKey val packageName: String,
@@ -19,6 +23,7 @@ data class AppRule(
 )
 
 /** One time a ruled app was opened and Altius stepped in. */
+@Serializable
 @Entity(tableName = "attempts", indices = [Index("at"), Index("packageName")])
 data class Attempt(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -32,6 +37,7 @@ data class Attempt(
 )
 
 /** Time one app in Rules was on screen on a finished day. */
+@Serializable
 @Entity(tableName = "daily_usage", primaryKeys = ["date", "packageName"])
 data class DailyUsage(
     /** Days since 1970-01-01, local time. */
