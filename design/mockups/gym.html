@@ -4,7 +4,7 @@
 <style>
   @font-face { font-family: "Altius Inter"; src: url("../../app/src/main/res/font/inter_variable.ttf"); font-weight: 100 900; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1600px; height: 840px; background: #1a1a1a; color: #f4f4f2;
+  body { width: 2000px; height: 840px; background: #1a1a1a; color: #f4f4f2;
          font-family: "Altius Inter", Inter, sans-serif; font-variant-numeric: tabular-nums;
          display: flex; justify-content: space-evenly; align-items: flex-start; padding-top: 24px; }
   figure { width: 360px; }
@@ -59,6 +59,10 @@
   .muscle b { width: 78px; font-weight: 400; }
   .muscle u { width: 8px; height: 8px; border-radius: 99px; background: #f4f4f2; margin-right: 4px; }
   .muscle u.off { background: #222; }
+  .legend { display: flex; justify-content: center; gap: 16px; font-size: 12px; color: #8a8a86; }
+  .legend i, .m i { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 8px; }
+  .m { display: grid; grid-template-columns: 1fr 70px 56px; align-items: center; height: 22px; font-size: 13px; }
+  .m span + span { text-align: right; color: #8a8a86; }
 </style>
 
 <!-- 1. Gym tab: today's workout from the split, 12-week heatmap with layers -->
@@ -176,6 +180,29 @@
   <figcaption>4 · Progress</figcaption>
 </figure>
 
+<!-- 5. Recovery: front and back drawn in dots, brighter means trained more recently -->
+<figure>
+  <div class="phone">
+    <div class="status"><span>22:16</span><span>▮▮▮ 41%</span></div>
+    <div class="row" style="margin-top:24px">
+      <span class="label">Recovery</span>
+      <span style="font-size:13px"><span class="muted">‹</span>&nbsp; Tue, after Pull &nbsp;<span class="muted">›</span></span>
+    </div>
+    <div style="font-size:24px; font-weight:600; margin-top:6px">Legs are ready</div>
+    <div class="row" style="margin-top:12px; padding:0 0"><canvas id="front"></canvas><canvas id="back"></canvas></div>
+    <div class="label" style="display:grid; grid-template-columns:1fr 1fr; text-align:center; margin-top:4px; font-size:11px"><span>Front</span><span>Back</span></div>
+    <div class="legend" style="margin-top:12px">
+      <span><i style="background:#f4f4f2"></i>Worked</span>
+      <span><i style="background:#85857f"></i>Recovering</span>
+      <span><i style="background:#474744"></i>Ready</span>
+    </div>
+    <div id="recovery" style="margin-top:10px"></div>
+    <div class="muted" style="font-size:11px; margin-top:8px">Estimate from your sets, effort and rest</div>
+    <div class="tabs"><span>Today</span><span class="on">Gym</span><span>Rules</span></div>
+  </div>
+  <figcaption>5 · Recovery</figcaption>
+</figure>
+
 <script>
   const W = "#f4f4f2";
   const ctx = id => document.getElementById(id).getContext("2d");
@@ -216,5 +243,60 @@
     const rows = [["Chest", 14], ["Back", 12], ["Legs", 10], ["Shoulders", 9], ["Arms", 8]];
     document.getElementById("muscles").innerHTML = rows.map(([name, n]) =>
       `<div class="muscle"><b>${name}</b>${Array.from({ length: 16 }, (_, i) => `<u class="${i < n ? "" : "off"}"></u>`).join("")}</div>`).join("");
+  }
+  { // recovery body: a dot is drawn where its center falls inside a body part
+    const LEVEL = ["#f4f4f2", "#85857f", "#474744", "#232321"]; // worked, recovering, ready, not a muscle
+    const hit = document.createElement("canvas").getContext("2d");
+    const poly = pts => { const p = new Path2D(); pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath(); return p; };
+    const oval = (x, y, rx, ry) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, 0, 0, 7); return p; };
+    // Shapes are given for the left side; the right side is the mirror.
+    const pair = (level, pts) => [[level, poly(pts)], [level, poly(pts.map(([x, y]) => [150 - x, y]))]];
+    const ovals = (level, x, y, rx, ry) => [[level, oval(x, y, rx, ry)], [level, oval(150 - x, y, rx, ry)]];
+    const shared = [
+      [3, oval(75, 19, 13, 16)], [3, poly([[69,34],[81,34],[82,45],[68,45]])],
+      ...ovals(3, 29, 169, 6, 9), ...ovals(3, 63, 243, 7, 9), ...ovals(3, 62, 307, 8, 6),
+    ];
+    const upperArm = [[38,74],[52,76],[45,111],[32,109]], forearm = [[32,114],[45,116],[37,161],[26,159]];
+    const front = [...shared,
+      ...ovals(1, 46, 62, 11, 13),                                                  // shoulders
+      ...pair(1, [[61,49],[73,51],[73,81],[64,86],[59,80],[59,64]]),               // chest
+      ...pair(0, upperArm),                                                         // biceps
+      ...pair(1, forearm),
+      [2, poly([[63,90],[87,90],[86,138],[75,151],[64,138]])],                      // abs
+      ...pair(2, [[50,82],[60,91],[61,137],[54,143],[54,112]]),                     // obliques
+      [3, poly([[54,146],[62,144],[75,156],[88,144],[96,146],[98,161],[75,164],[52,161]])],
+      ...pair(2, [[52,166],[73,168],[71,205],[69,235],[57,235],[51,200]]),          // quads
+      ...pair(2, [[56,252],[71,252],[71,273],[67,300],[58,300],[54,273]]),          // shins
+    ];
+    const back = [...shared,
+      [0, poly([[69,40],[81,40],[97,52],[85,62],[75,93],[65,62],[53,52]])],         // traps
+      ...ovals(1, 45, 64, 11, 13),                                                  // rear shoulders
+      ...pair(0, [[50,78],[60,74],[72,101],[73,125],[61,127],[53,100]]),            // lats
+      [1, poly([[61,131],[89,131],[93,146],[57,146]])],                             // lower back
+      ...pair(1, upperArm),                                                         // triceps
+      ...pair(1, forearm),
+      ...ovals(2, 63, 162, 12, 14),                                                 // glutes
+      ...pair(2, [[52,180],[73,180],[71,206],[69,235],[57,235],[52,206]]),          // hamstrings
+      ...pair(2, [[55,251],[71,251],[73,270],[67,300],[59,300],[53,270]]),          // calves
+    ];
+    const draw = (id, parts) => {
+      const c = document.getElementById(id), k = 3, cell = 5;
+      c.width = 150 * k; c.height = 320 * k; c.style.width = "150px"; c.style.height = "320px";
+      const g = c.getContext("2d"); g.scale(k, k);
+      // The grid starts so that one column sits on the middle line.
+      for (let y = cell / 2; y < 320; y += cell) for (let x = 75 % cell; x < 150; x += cell) {
+        const part = parts.find(([, p]) => hit.isPointInPath(p, x, y));
+        if (!part) continue;
+        g.fillStyle = LEVEL[part[0]]; g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill();
+      }
+    };
+    draw("front", front); draw("back", back);
+
+    const rows = [["Back", 10, "Thu", 0], ["Biceps", 20, "Thu", 0], ["Shoulders", 45, "Wed", 1],
+                  ["Chest", 50, "Wed", 1], ["Triceps", 55, "Wed", 1], ["Legs", 100, "Now", 2]];
+    document.getElementById("recovery").innerHTML =
+      `<div class="m label" style="font-size:11px; height:18px"><span>Muscle</span><span>Rested</span><span>Ready</span></div>` +
+      rows.map(([name, rested, day, level]) =>
+        `<div class="m"><span><i style="background:${LEVEL[level]}"></i>${name}</span><span>${rested}%</span><span>${day}</span></div>`).join("");
   }
 </script>
