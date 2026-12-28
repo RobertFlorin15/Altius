@@ -4,6 +4,7 @@
     <string name="wordmark" translatable="false">ALTIUS</string>
     <string name="tab_today">Today</string>
     <string name="tab_rules">Rules</string>
+    <string name="tab_gym">Gym</string>
     <string name="back">Back</string>
     <string name="loading_apps">Loading apps…</string>
 
@@ -97,4 +98,178 @@
     <string name="disclosure_decline">Not now</string>
 
     <string name="service_description">Pauses or blocks the apps you choose in Altius. It only sees which app is open, never what is on the screen. Nothing leaves this phone.</string>
+
+    <string name="gym_today">Today · %1$s</string>
+    <string name="gym_rest">Rest day</string>
+    <string name="gym_summary">%1$s · %2$s</string>
+    <plurals name="exercises">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <plurals name="sets">
+        <item quantity="one">%d set</item>
+        <item quantity="other">%d sets</item>
+    </plurals>
+    <string name="sets_by_reps">%1$d × %2$d–%3$d</string>
+    <string name="gym_recovery">Recovery</string>
+    <string name="gym_split">Split</string>
+    <string name="gym_backup">Backup</string>
+    <string name="gym_recent">Recent</string>
+    <string name="gym_recent_totals">%1$s · %2$s kg</string>
+    <string name="gym_workout">Workout</string>
+    <string name="gym_start">Start workout</string>
+    <string name="gym_resume">Resume %1$s</string>
+    <string name="gym_other_day">Start another day</string>
+    <string name="gym_day_choice">%1$s · %2$s</string>
+    <string name="gym_setup_title">Set up your week</string>
+    <string name="gym_setup_body">Pick what you train on each day. Altius fills in the weights from last time.</string>
+    <string name="gym_setup_sample">Start with Push / Pull / Legs</string>
+    <string name="gym_setup_own">Create my own</string>
+
+    <string name="split_rest">%1$s is a rest day</string>
+    <string name="split_add_workout">Add a workout</string>
+    <string name="split_rename">Rename</string>
+    <string name="split_make_rest">Rest day</string>
+    <string name="split_edit">Edit</string>
+    <string name="split_sets">Sets</string>
+    <string name="split_up">Move up</string>
+    <string name="split_down">Move down</string>
+    <string name="split_add_exercise">+ Add exercise</string>
+    <string name="split_rest_title">Make %1$s a rest day?</string>
+    <string name="split_rest_body">Its exercises leave the split. Past workouts stay.</string>
+    <string name="remove">Remove</string>
+    <string name="less">Less: %1$s</string>
+    <string name="more">More: %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+
+    <string name="exercise_add_title">Add exercise</string>
+    <string name="exercise_search">Search exercises</string>
+    <string name="exercise_new">+ Create exercise</string>
+    <string name="exercise_new_title">New exercise</string>
+    <string name="exercise_detail">%1$s · %2$s</string>
+    <string name="exercise_name">Name</string>
+    <string name="exercise_main_muscle">Main muscle</string>
+    <string name="exercise_helper_muscles">Also works</string>
+    <string name="exercise_equipment">Equipment</string>
+    <string name="exercise_needs">Add a name and a main muscle to save.</string>
+    <string name="reps_from">Reps from</string>
+    <string name="reps_to">Reps to</string>
+
+    <string name="muscle_chest">Chest</string>
+    <string name="muscle_back">Back</string>
+    <string name="muscle_lower_back">Lower back</string>
+    <string name="muscle_shoulders">Shoulders</string>
+    <string name="muscle_biceps">Biceps</string>
+    <string name="muscle_triceps">Triceps</string>
+    <string name="muscle_forearms">Forearms</string>
+    <string name="muscle_abs">Abs</string>
+    <string name="muscle_glutes">Glutes</string>
+    <string name="muscle_quads">Quads</string>
+    <string name="muscle_hamstrings">Hamstrings</string>
+    <string name="muscle_calves">Calves</string>
+    <string name="region_core">Core</string>
+    <string name="region_legs">Legs</string>
+    <string name="equipment_barbell">Barbell</string>
+    <string name="equipment_dumbbell">Dumbbell</string>
+    <string name="equipment_machine">Machine</string>
+    <string name="equipment_cable">Cable</string>
+    <string name="equipment_bodyweight">Bodyweight</string>
+    <string name="equipment_other">Other</string>
+
+    <string name="workout_position">%1$d of %2$d</string>
+    <string name="workout_elapsed" tools:ignore="PluralsCandidate">%1$s · %2$d min</string>
+    <string name="workout_swap_title">Swap for today</string>
+    <string name="workout_instead_of">Instead of %1$s, for today</string>
+    <string name="workout_flag_title">How was it?</string>
+    <string name="workout_warning">Last time: %1$s</string>
+    <string name="workout_warning_note">Last time: %1$s · %2$s</string>
+    <string name="workout_add_note">+ Add a note, such as the seat height</string>
+    <string name="workout_note">Note: %1$s</string>
+    <string name="workout_edit_note">Exercise note</string>
+    <string name="workout_first_time">First time with this exercise</string>
+    <string name="workout_last">Last: %1$s</string>
+    <string name="workout_kg_reps">%1$s kg × %2$s</string>
+    <string name="workout_try_weight">Try %1$s kg</string>
+    <string name="workout_try_rep">Try +1 rep</string>
+    <string name="workout_add_set">+ Set</string>
+    <string name="workout_remove_set">Remove set</string>
+    <string name="workout_confirm_set">Confirm set %1$d</string>
+    <string name="workout_confirm_warmup">Confirm warm-up</string>
+    <string name="workout_confirm_drop">Confirm drop set</string>
+    <string name="workout_next">Next exercise</string>
+    <string name="workout_finish">Finish workout</string>
+    <string name="workout_finish_title">Finish now?</string>
+    <string name="workout_finish_body">Sets that are not ticked are dropped.</string>
+    <string name="workout_finish_empty">Nothing is ticked, so this workout is not saved.</string>
+    <string name="workout_discard">Discard</string>
+    <string name="workout_discard_title">Discard this workout?</string>
+    <string name="workout_discard_body">Everything logged in it is deleted.</string>
+    <string name="set_header">Set</string>
+    <string name="kg_header">Kg</string>
+    <string name="reps_header">Reps</string>
+    <string name="set_select">Edit set</string>
+    <string name="set_type">Change set type</string>
+    <string name="set_done">Done</string>
+    <string name="set_warmup_short">W</string>
+    <string name="set_drop_short">D</string>
+    <string name="rir">RIR</string>
+    <string name="flag_discomfort">Joint discomfort</string>
+    <string name="flag_form">Form check</string>
+    <string name="flag_easy">Felt easy</string>
+    <string name="flag_hard">Felt hard</string>
+    <string name="flag_note">Note, such as left shoulder</string>
+    <string name="flag_hint">Discomfort and form checks are shown next time.</string>
+    <string name="record_weight">weight</string>
+    <string name="record_reps">reps</string>
+    <string name="record_e1rm">estimated 1RM</string>
+    <string name="record_volume">volume</string>
+    <string name="record_badge">PR</string>
+    <string name="record_line">Record: %1$s</string>
+    <string name="summary_title">Workout saved</string>
+    <string name="summary_no_records">No new records this time.</string>
+    <string name="summary_line">%1$s: %2$s</string>
+
+    <string name="recovery_today">Today</string>
+    <string name="recovery_yesterday">Yesterday</string>
+    <string name="recovery_tomorrow">Tomorrow</string>
+    <string name="recovery_after">%1$s, after %2$s</string>
+    <string name="recovery_all">Fully recovered</string>
+    <string name="recovery_ready">Ready: %1$s</string>
+    <string name="recovery_none">Still recovering</string>
+    <string name="recovery_front">Front</string>
+    <string name="recovery_back">Back</string>
+    <string name="recovery_front_body">Front of the body, muscles by recovery</string>
+    <string name="recovery_back_body">Back of the body, muscles by recovery</string>
+    <string name="recovery_worked">Worked</string>
+    <string name="recovery_recovering">Recovering</string>
+    <string name="recovery_ready_label">Ready</string>
+    <string name="recovery_muscle">Muscle</string>
+    <string name="recovery_rested">Rested</string>
+    <string name="recovery_now">Now</string>
+    <string name="recovery_later">Later</string>
+    <string name="recovery_percent">%1$d%%</string>
+    <string name="recovery_note">An estimate from your sets, effort and rest.</string>
+
+    <string name="backup_body">Workouts, rules and statistics stay on this phone. A backup is a file you keep somewhere safe.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_csv">Export workouts (CSV)</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_saved">Saved.</string>
+    <string name="backup_restored">Backup restored.</string>
+    <string name="backup_save_failed">Could not save the file.</string>
+    <string name="backup_read_failed">This file is not an Altius backup.</string>
+    <string name="backup_restore_failed">The backup could not be restored. Nothing changed.</string>
+    <string name="backup_confirm_title">Replace all data?</string>
+    <string name="backup_confirm_body">%1$s and %2$s from the file replace everything in Altius on this phone.</string>
+    <plurals name="workouts">
+        <item quantity="one">%d workout</item>
+        <item quantity="other">%d workouts</item>
+    </plurals>
+    <plurals name="rules">
+        <item quantity="one">%d rule</item>
+        <item quantity="other">%d rules</item>
+    </plurals>
+    <string name="backup_replace">Replace</string>
 </resources>

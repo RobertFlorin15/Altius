@@ -70,9 +70,12 @@ class RecoveryTest {
     }
 
     @Test
-    fun `a workout still going counts as just done`() {
-        val states = recovery(sets(1, endedAt = null), exercises, at = 5 * HOUR)
-        assertEquals(0.0, states[MuscleGroup.CHEST]!!.rested, 0.0)
+    fun `a workout still going counts as just done, a forgotten one does not`() {
+        val going = recovery(sets(1, endedAt = null), exercises, at = 2 * HOUR)
+        assertEquals(0.0, going[MuscleGroup.CHEST]!!.rested, 0.0)
+
+        val forgotten = recovery(sets(1, endedAt = null), exercises, at = 48 * HOUR)
+        assertEquals(Freshness.READY, forgotten[MuscleGroup.CHEST]!!.freshness)
     }
 
     @Test

@@ -145,6 +145,13 @@ data class SetRecord(
     val rir: Int?,
 )
 
+/** An exercise of a finished workout, done or only flagged. */
+data class PastExercise(
+    val exerciseId: Long,
+    val sessionId: Long,
+    val startedAt: Long,
+)
+
 /** A flag from a finished workout. */
 data class PastFlag(
     val sessionId: Long,

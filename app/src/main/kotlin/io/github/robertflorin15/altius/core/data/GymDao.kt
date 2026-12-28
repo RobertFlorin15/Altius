@@ -105,6 +105,12 @@ interface GymDao {
     )
     suspend fun pastFlags(): List<PastFlag>
 
+    @Query(
+        "SELECT e.exerciseId AS exerciseId, e.sessionId AS sessionId, w.startedAt AS startedAt " +
+            "FROM session_exercises e JOIN workout_sessions w ON w.id = e.sessionId WHERE w.endedAt IS NOT NULL",
+    )
+    suspend fun pastExercises(): List<PastExercise>
+
     @Insert
     suspend fun insertSession(session: WorkoutSession): Long
 
@@ -144,14 +150,19 @@ interface GymDao {
     )
     suspend fun deletePendingSets(sessionId: Long)
 
+    /** A flagged exercise stays even without sets: it may hurt too much to do. */
     @Query(
         "DELETE FROM session_exercises WHERE sessionId = :sessionId AND " +
-            "id NOT IN (SELECT sessionExerciseId FROM set_logs)",
+            "id NOT IN (SELECT sessionExerciseId FROM set_logs) AND " +
+            "id NOT IN (SELECT sessionExerciseId FROM exercise_flags)",
     )
     suspend fun deleteEmptyExercises(sessionId: Long)
 
-    @Query("SELECT COUNT(*) FROM session_exercises WHERE sessionId = :sessionId")
-    suspend fun sessionSize(sessionId: Long): Int
+    @Query(
+        "SELECT COUNT(*) FROM set_logs l JOIN session_exercises e ON e.id = l.sessionExerciseId " +
+            "WHERE e.sessionId = :sessionId",
+    )
+    suspend fun setCount(sessionId: Long): Int
 
     @Transaction
     suspend fun startSession(session: WorkoutSession, plan: List<PlannedExercise>) {
@@ -192,6 +203,6 @@ interface GymDao {
     suspend fun finishSession(session: WorkoutSession, endedAt: Long) {
         deletePendingSets(session.id)
         deleteEmptyExercises(session.id)
-        if (sessionSize(session.id) == 0) deleteSession(session) else updateSession(session.copy(endedAt = endedAt))
+        if (setCount(session.id) == 0) deleteSession(session) else updateSession(session.copy(endedAt = endedAt))
     }
 }

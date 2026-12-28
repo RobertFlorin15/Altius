@@ -41,6 +41,11 @@ import io.github.robertflorin15.altius.blocker.rememberAppWatchEnabled
 import io.github.robertflorin15.altius.core.design.AlertBanner
 import io.github.robertflorin15.altius.core.design.AltiusColors
 import io.github.robertflorin15.altius.core.design.AltiusType
+import io.github.robertflorin15.altius.gym.BackupScreen
+import io.github.robertflorin15.altius.gym.GymScreen
+import io.github.robertflorin15.altius.gym.RecoveryScreen
+import io.github.robertflorin15.altius.gym.SplitScreen
+import io.github.robertflorin15.altius.gym.WorkoutScreen
 import io.github.robertflorin15.altius.rules.AddAppScreen
 import io.github.robertflorin15.altius.rules.RulesScreen
 import io.github.robertflorin15.altius.stats.TodayScreen
@@ -49,11 +54,12 @@ import io.github.robertflorin15.altius.usage.openUsageAccessSettings
 
 private enum class Tab(@StringRes val label: Int) {
     Today(R.string.tab_today),
+    Gym(R.string.tab_gym),
     Rules(R.string.tab_rules),
 }
 
 /** Full-screen steps on top of the tabs. */
-private enum class Step { AddApp, Consent, UsageAccess }
+private enum class Step { AddApp, Consent, UsageAccess, Workout, Split, Recovery, Backup }
 
 @Composable
 fun AltiusApp() {
@@ -85,6 +91,10 @@ fun AltiusApp() {
                     },
                     onDecline = { step = null },
                 )
+                Step.Workout -> WorkoutScreen(onBack = { step = null })
+                Step.Split -> SplitScreen(onBack = { step = null })
+                Step.Recovery -> RecoveryScreen(onBack = { step = null })
+                Step.Backup -> BackupScreen(onBack = { step = null })
                 null -> {
                     Header()
                     if (!rememberAppWatchEnabled()) {
@@ -98,6 +108,12 @@ fun AltiusApp() {
                     Box(Modifier.weight(1f)) {
                         when (tab) {
                             Tab.Today -> TodayScreen(onNeedUsageAccess = { step = Step.UsageAccess })
+                            Tab.Gym -> GymScreen(
+                                onOpenWorkout = { step = Step.Workout },
+                                onEditSplit = { step = Step.Split },
+                                onRecovery = { step = Step.Recovery },
+                                onBackup = { step = Step.Backup },
+                            )
                             Tab.Rules -> RulesScreen(
                                 onAddApp = { step = Step.AddApp },
                                 onNeedUsageAccess = { step = Step.UsageAccess },

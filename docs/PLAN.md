@@ -162,7 +162,20 @@ One phase per session (or several sessions for big phases), one commit per step,
 
 Version 1 = phases 0–4.
 
-**Gate to part 2:** 14 days of daily use, the service never dies, battery under 2% per day.
+**Gate to part 2:** 14 days of daily use, the service never dies, battery under 2% per day. On 28 Dec you chose to start part 2 earlier; the gate still applies to version 1.
+
+### Part 2: gym
+
+| Stage | Output | Done when |
+|---|---|---|
+| 1 (built 28 Dec) | Gym tab, editable split, set logging, records, recovery body, backup and CSV | A real workout is logged without pen or notes |
+| 2 | Health Connect: sleep, protein, body weight; write the workout | Numbers match Samsung Health and Lifesum |
+| 3 | Heatmap layers, weekly streak, gym widget | The widget updates after each workout |
+| 4 | Charts per exercise, plateau alert, weekly recap | Looks like the mockup |
+
+Mockup with sample numbers:
+
+![Gym screens](../design/mockups/gym.png)
 
 ## 12. Risks
 
@@ -178,6 +191,9 @@ Version 1 = phases 0–4.
 ## 13. Notes for part 2 (from your prompt)
 
 - The data model is good and moves to Room.
+- Monochrome like part 1, with no emerald or cyan accent. The split is editable. No old history is imported.
+- Recovery is an estimate from sets and effort: about two days after four hard sets, three at most ([Morán-Navarro et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28965198/) found sets to failure slow recovery).
+- A workout keeps its own exercises, so changing the split or swapping an exercise leaves history alone.
 - `streakFreezeWeeks` deserves its own table.
 - Samsung Health and Lifesum stay the sources; Altius only reads from Health Connect and writes the workout.
 

@@ -9,6 +9,9 @@ import kotlin.math.min
 private const val HOUR = 3_600_000L
 private const val MAX_HOURS = 72.0
 
+/** A workout never finished is taken to have lasted this long. */
+private const val LONGEST_WORKOUT = 3 * HOUR
+
 /** Below this share of rest, a muscle still counts as freshly worked. */
 private const val WORKED_BELOW = 0.4
 
@@ -53,7 +56,7 @@ fun recovery(records: List<SetRecord>, exercises: Map<Long, Exercise>, at: Long)
         .values
         .forEach { sets ->
             // A workout still going on has only just happened.
-            val end = sets.first().endedAt ?: at
+            val end = sets.first().endedAt ?: min(at, sets.first().startedAt + LONGEST_WORKOUT)
             val load = HashMap<MuscleGroup, Double>()
             sets.forEach { set ->
                 val exercise = exercises[set.exerciseId] ?: return@forEach
